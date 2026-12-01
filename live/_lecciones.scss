@@ -648,3 +648,13 @@
 @media (max-width: 767.98px) {
   .ajv-l-script, .ajv-l-faq { grid-template-columns: 1fr; }
 }
+
+// ---------- Tabla de documento (neutra) ----------
+.ajv-l-dtable { overflow-x: auto; border: 1px solid var(--l-line); border-radius: 14px; background: var(--l-paper); }
+.ajv-l-dtable table { width: 100%; margin: 0; border-collapse: collapse; font-size: .95rem; }
+.ajv-l-dtable th { padding: .8rem 1rem; background: var(--l-blue); color: #fff; font-weight: 700; text-align: left; }
+.ajv-l-dtable td { padding: .8rem 1rem; border-top: 1px solid var(--l-line); vertical-align: top; }
+.ajv-l-dtable td:first-child { color: var(--l-ink); font-weight: 700; }
+.ajv-l-dtable tr:nth-child(even) td { background: #faf7f1; }
+.ajv-l-dtable--form td:last-child { min-width: 12rem; color: var(--l-muted); }
+.ajv-l-doc-meta { color: var(--l-muted); font-size: .95rem; font-style: italic; }
