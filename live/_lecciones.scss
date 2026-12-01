@@ -566,3 +566,85 @@
   .ajv-l-two, .ajv-l-facts { grid-template-columns: 1fr; }
   .ajv-l-timeline { grid-template-columns: repeat(2, 1fr); }
 }
+
+// ---------- Tabla Gestión vs. Violencia ----------
+.ajv-l-table { overflow-x: auto; border: 1px solid var(--l-line); border-radius: 16px; }
+.ajv-l-table table { width: 100%; margin: 0; border-collapse: collapse; font-size: .95rem; }
+.ajv-l-table th { padding: .85rem 1rem; color: #fff; font-weight: 700; text-align: left; }
+.ajv-l-table th:nth-child(1) { background: var(--l-blue); }
+.ajv-l-table th:nth-child(2) { background: var(--l-teal); }
+.ajv-l-table th:nth-child(3) { background: var(--l-amber); }
+.ajv-l-table td { padding: .85rem 1rem; border-top: 1px solid var(--l-line); vertical-align: top; }
+.ajv-l-table td:nth-child(1) { background: var(--l-paper); color: var(--l-ink); font-weight: 700; }
+.ajv-l-table td:nth-child(2) { background: var(--l-teal-bg); }
+.ajv-l-table td:nth-child(3) { background: #fbf1e4; }
+
+// ---------- Guiones: No digas esto / Decí esto ----------
+.ajv-l-scenario {
+  padding: .85rem 1.15rem;
+  border: 1px solid var(--l-line);
+  border-radius: 12px;
+  background: var(--l-paper);
+  color: var(--l-ink);
+}
+.ajv-l-script { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.ajv-l-script > div { display: flex; flex-direction: column; gap: .75rem; }
+.ajv-l-script h4 { margin: 0; font-size: 1rem !important; letter-spacing: .02em !important; text-transform: uppercase; }
+.ajv-l-script .ajv-l-dont h4 { color: #8a4a12 !important; }
+.ajv-l-script .ajv-l-do h4 { color: var(--l-blue) !important; }
+.ajv-l-bubble {
+  position: relative;
+  margin: 0;
+  padding: .9rem 1.1rem;
+  border-radius: 16px 16px 16px 4px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.ajv-l-dont .ajv-l-bubble { border: 2px dashed #e0a458; background: #fdf4e6; color: #5b3a12; text-decoration: line-through; text-decoration-color: rgba(181, 101, 29, .45); }
+.ajv-l-do .ajv-l-bubble { border: 2px solid #9fd5cd; background: #f2fbf9; color: #0f3f3a; border-radius: 16px 16px 4px 16px; }
+.ajv-l-diag { margin-top: auto; padding: .75rem .95rem; border-radius: 10px; font-size: .92rem; }
+.ajv-l-dont .ajv-l-diag { background: #fbe9e4; color: #8f2f1d; }
+.ajv-l-do .ajv-l-diag { background: var(--l-teal-bg); color: #0f5f57; }
+
+// ---------- Preguntas frecuentes (P/R desplegables) ----------
+.ajv-l-faq { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; align-items: start; }
+.ajv-l-faq details {
+  border: 1px solid var(--l-line);
+  border-radius: 16px;
+  background: var(--l-paper);
+}
+.ajv-l-faq summary {
+  display: flex;
+  gap: .85rem;
+  padding: 1.1rem 1.2rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--l-ink);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.ajv-l-faq summary::-webkit-details-marker { display: none; }
+.ajv-l-faq summary::before {
+  content: "P";
+  display: grid; place-items: center; flex: none;
+  width: 2rem; height: 2rem; border-radius: 10px;
+  background: var(--l-blue); color: #fff; font-size: .9rem;
+}
+.ajv-l-faq details[open] summary::before { content: "R"; background: var(--l-teal); }
+.ajv-l-faq details p { margin: 0; padding: 0 1.2rem 1.15rem 4.05rem; }
+
+// ---------- Checklist (casillas) ----------
+.ajv-l-checklist { display: grid; gap: .5rem; margin: 0; padding: 1.25rem 1.35rem; border-radius: 16px; background: #f6f0e4; list-style: none; }
+.ajv-l-checklist li { position: relative; padding-left: 2.1rem; line-height: 1.45; }
+.ajv-l-checklist li::before {
+  content: ""; position: absolute; left: 0; top: .1rem;
+  width: 1.3rem; height: 1.3rem; border: 2px solid var(--l-blue); border-radius: 4px; background: #fff;
+}
+
+// Pasos destacados (el rol del gerente) dentro de una secuencia
+.ajv-l-steps > li.is-focus { border-color: #c9cff2; background: #eef0fb; }
+
+@media (max-width: 767.98px) {
+  .ajv-l-script, .ajv-l-faq { grid-template-columns: 1fr; }
+}
