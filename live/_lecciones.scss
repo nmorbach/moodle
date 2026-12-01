@@ -371,3 +371,198 @@
 
 // En el libro: sin el título duplicado de Moodle encima de la portada de la lección
 .path-mod-book .book_content .ajv-l { margin-top: .5rem; }
+
+// ---------- Recuadro destacado (guion, regla, mensaje) ----------
+.ajv-l-callout {
+  position: relative;
+  padding: 1.35rem 1.5rem 1.35rem 1.5rem;
+  border-left: 4px solid var(--l-blue);
+  border-radius: 0 14px 14px 0;
+  background: #eef0fb;
+}
+.ajv-l-callout strong:first-child { display: block; margin-bottom: .35rem; color: var(--l-blue); font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; }
+.ajv-l-callout p:last-child { margin-bottom: 0; }
+.ajv-l-callout--teal  { border-left-color: var(--l-teal);  background: var(--l-teal-bg); }
+.ajv-l-callout--teal strong:first-child { color: #0f5f57; }
+.ajv-l-callout--amber { border-left-color: var(--l-amber); background: #fbf1e4; }
+.ajv-l-callout--amber strong:first-child { color: #8a4a12; }
+.ajv-l-callout--quote p { color: var(--l-ink); font-size: 1.1rem; font-style: italic; }
+
+// ---------- Acordeón de ejemplos ----------
+.ajv-l-acc { display: grid; gap: .75rem; }
+.ajv-l-acc > details {
+  overflow: hidden;
+  border: 1px solid var(--l-line);
+  border-radius: 16px;
+  background: var(--l-paper);
+}
+.ajv-l-acc > details > summary {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: 1.05rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--l-ink);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -.015em;
+}
+.ajv-l-acc > details > summary::-webkit-details-marker { display: none; }
+.ajv-l-acc > details > summary::after {
+  content: "";
+  width: 1.1rem; height: 1.1rem; margin-left: auto; flex: none;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .2s ease;
+}
+.ajv-l-acc > details[open] > summary::after { transform: rotate(180deg); }
+.ajv-l-acc > details[open] > summary { border-bottom: 1px solid var(--l-line); }
+.ajv-l-acc .ajv-l-acc-body { padding: 1.15rem 1.25rem 1.25rem; }
+.ajv-l-acc .ajv-l-acc-body > * + * { margin-top: 1rem; }
+.ajv-l-sub {
+  display: block;
+  margin: .1rem 0 0;
+  color: var(--l-muted);
+  font-family: "Inter", sans-serif;
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ajv-l-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.ajv-l-two h4 { margin: 0 0 .6rem; font-size: 1.05rem !important; }
+.ajv-l-bullets { margin: 0; padding-left: 1.15rem; }
+.ajv-l-bullets li { margin-bottom: .45rem; }
+.ajv-l-bullets li::marker { color: var(--l-blue-2); }
+
+// ---------- Resultados posibles (4 columnas) ----------
+.ajv-l-outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: .85rem;
+}
+.ajv-l-outcome {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.15rem;
+  border: 1px solid var(--l-line);
+  border-top: 4px solid var(--l-blue);
+  border-radius: 14px;
+  background: var(--l-paper);
+}
+.ajv-l-outcome h4 { margin: 0 0 .4rem; font-size: 1.05rem !important; }
+.ajv-l-outcome p { margin: 0 0 .75rem; font-size: .95rem; }
+.ajv-l-outcome .ajv-l-result {
+  margin-top: auto;
+  padding: .55rem .75rem;
+  border-radius: 10px;
+  background: #f3efe7;
+  color: var(--l-ink);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.ajv-l-outcome--teal  { border-top-color: var(--l-teal); }
+.ajv-l-outcome--gray  { border-top-color: #8a8378; }
+.ajv-l-outcome--amber { border-top-color: var(--l-amber); }
+.ajv-l-outcome--coral { border-top-color: var(--l-coral); }
+
+// ---------- Línea de tiempo (plan por semanas) ----------
+.ajv-l-timeline {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ajv-l-timeline li {
+  position: relative;
+  padding: 3.1rem .5rem .9rem;
+  border-radius: 14px;
+  background: var(--l-paper);
+  border: 1px solid var(--l-line);
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--l-ink);
+}
+.ajv-l-timeline li span {
+  position: absolute;
+  top: .8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  min-width: 2.2rem;
+  height: 1.8rem;
+  padding: 0 .5rem;
+  border-radius: 999px;
+  background: var(--l-blue);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+}
+.ajv-l-timeline li:nth-child(n+5) span { background: var(--l-teal); }
+
+// ---------- Datos clave (meta / responsable / control) ----------
+.ajv-l-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.ajv-l-fact { padding: 1rem 1.15rem; border-radius: 14px; background: #eef0fb; }
+.ajv-l-fact small { display: block; color: var(--l-blue-2); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.ajv-l-fact strong { display: block; margin-top: .2rem; color: var(--l-ink); font-size: 1.05rem; }
+
+// ---------- Lista numerada simple en tarjetas pequeñas ----------
+.ajv-l-numgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ajv-ng;
+}
+.ajv-l-numgrid li {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--l-line);
+  border-radius: 12px;
+  background: var(--l-paper);
+  font-weight: 600;
+  line-height: 1.3;
+  counter-increment: ajv-ng;
+}
+.ajv-l-numgrid li::before {
+  content: counter(ajv-ng);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: #eef0fb;
+  color: var(--l-blue);
+  font-weight: 800;
+  font-size: .85rem;
+}
+// Pasos compactos (5 en fila)
+.ajv-l-steps--compact { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+.ajv-l-steps--compact > li { padding: 1.1rem 1rem 1rem; }
+
+// Libro: la lección ocupa el ancho sin la hoja blanca alrededor y sin título duplicado
+.path-mod-book #region-main .book_content:has(.ajv-l),
+#page-mod-page-view #region-main .generalbox:has(.ajv-l) {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.path-mod-book .book_content > h3:has(+ .no-overflow .ajv-l-hero) { display: none; }
+
+@media (max-width: 767.98px) {
+  .ajv-l-two, .ajv-l-facts { grid-template-columns: 1fr; }
+  .ajv-l-timeline { grid-template-columns: repeat(2, 1fr); }
+}
