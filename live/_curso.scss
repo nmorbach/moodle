@@ -343,3 +343,6 @@ body.pagelayout-incourse .activity-header .alert-success {
   #page-mod-page-view #region-main .generalbox,
   .path-mod-book #region-main .book_content { padding: 1.5rem 1.25rem !important; }
 }
+
+// Protocolo no violencia (curso 10): la página del video se etiqueta «Video», no «Lectura»
+body.path-course-view li#module-58 .activitytitle .media-body::after { content: "Video · 3 minutos"; }
