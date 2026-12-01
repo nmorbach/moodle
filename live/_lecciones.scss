@@ -658,3 +658,42 @@
 .ajv-l-dtable tr:nth-child(even) td { background: #faf7f1; }
 .ajv-l-dtable--form td:last-child { min-width: 12rem; color: var(--l-muted); }
 .ajv-l-doc-meta { color: var(--l-muted); font-size: .95rem; font-style: italic; }
+
+// ---------- Ajustes de espaciado (revisión 01/12) ----------
+// Sin título de capítulo duplicado: el contenido de la lección ya trae su propio título
+.path-mod-book .book_content > h3:has(+ .no-overflow .ajv-l) { display: none !important; }
+// Tarjetas más grandes y con aire
+.ajv-l > * + * { margin-top: 2.5rem; }
+.ajv-l h3 { margin-bottom: .75rem !important; }
+.ajv-l-cards { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; }
+.ajv-l-card { padding: 1.75rem 1.6rem; }
+.ajv-l-steps { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; }
+.ajv-l-steps--compact { grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); }
+.ajv-l-steps > li, .ajv-l-steps--compact > li { padding: 1.6rem 1.5rem 1.5rem !important; min-height: 0; }
+.ajv-l-steps > li::after { content: none !important; }
+.ajv-l-steps h4 { margin-bottom: .5rem !important; line-height: 1.3 !important; }
+.ajv-l-steps p, .ajv-l-card p { line-height: 1.6; }
+.ajv-l-flow { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.ajv-l-flow > li { padding: 1.5rem 1.4rem; }
+.ajv-l-outcomes { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.ajv-l-outcome { padding: 1.5rem 1.4rem; }
+.ajv-l-numgrid { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .75rem; }
+.ajv-l-numgrid li { padding: 1rem 1.15rem; }
+.ajv-l-timeline { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+.ajv-l-compare > div { padding: 1.75rem 1.75rem 1.5rem; }
+.ajv-l-callout { padding: 1.5rem 1.75rem; }
+.ajv-l-checks li { padding: 1rem 1.25rem; }
+.ajv-l-checklist { padding: 1.5rem 1.6rem; }
+.ajv-l-faq summary { padding: 1.25rem 1.35rem; }
+.ajv-l-faq details p { padding: 0 1.35rem 1.35rem 4.2rem; }
+.ajv-l-acc .ajv-l-acc-body { padding: 1.35rem 1.5rem 1.5rem; }
+.ajv-l-band { padding: 1.1rem 1.75rem; border-radius: 16px; }
+.ajv-l-note { padding: 1rem 1.5rem; border-radius: 16px; }
+// Listas propias: sin marcadores heredados del estilo de libro
+.ajv-l ul[class^="ajv-l"] > li::before,
+.ajv-l ol[class^="ajv-l"] > li::before { margin: 0; }
+.ajv-l-bullets { list-style: disc; padding-left: 1.25rem !important; }
+.ajv-l-bullets > li { padding-left: .15rem !important; }
+.ajv-l-bullets > li::before { content: none !important; }
+// Canal de denuncia con texto
+.ajv-l-channel p { margin: .35rem 0 .75rem; }
