@@ -1,0 +1,373 @@
+// ============================================================
+// 29. LECCIONES — componentes para el contenido de los cursos
+// Se usan dentro de capítulos de Libro / Páginas (HTML del curso).
+// Solo clases (el filtro HTML de Moodle quita <script> y <svg>):
+// los íconos son máscaras CSS que toman el color del texto.
+// ============================================================
+
+// ---------- Íconos (máscara SVG, color = currentColor) ----------
+@mixin ajv-icon($svg) {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E#{$svg}%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E#{$svg}%3C/svg%3E") center / contain no-repeat;
+}
+.ajv-i { display: inline-block; width: 1.5rem; height: 1.5rem; background: currentColor; flex: none; vertical-align: middle; }
+.ajv-i--umbrella { @include ajv-icon("%3Cpath d='M22 12a10.06 10.06 0 0 0-20 0Z'/%3E%3Cpath d='M12 12v8a2 2 0 0 0 4 0'/%3E%3Cpath d='M12 2v1'/%3E"); }
+.ajv-i--chat     { @include ajv-icon("%3Cpath d='M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z'/%3E%3Cpath d='M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1'/%3E"); }
+.ajv-i--door     { @include ajv-icon("%3Cpath d='M13 4h3a2 2 0 0 1 2 2v14'/%3E%3Cpath d='M2 20h3'/%3E%3Cpath d='M13 20h9'/%3E%3Cpath d='M10 12v.01'/%3E%3Cpath d='M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z'/%3E"); }
+.ajv-i--compass  { @include ajv-icon("%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z'/%3E"); }
+.ajv-i--file     { @include ajv-icon("%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E"); }
+.ajv-i--megaphone{ @include ajv-icon("%3Cpath d='m3 11 18-5v12L3 14v-3z'/%3E%3Cpath d='M11.6 16.8a3 3 0 1 1-5.8-1.6'/%3E"); }
+.ajv-i--handshake{ @include ajv-icon("%3Cpath d='m11 17 2 2a1 1 0 1 0 3-3'/%3E%3Cpath d='m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4'/%3E%3Cpath d='m21 3 1 11h-2'/%3E%3Cpath d='M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3'/%3E%3Cpath d='M3 4h8'/%3E"); }
+.ajv-i--inbox    { @include ajv-icon("%3Cpolyline points='22 12 16 12 14 15 10 15 8 12 2 12'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E"); }
+.ajv-i--shield   { @include ajv-icon("%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E"); }
+.ajv-i--search   { @include ajv-icon("%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E"); }
+.ajv-i--folder   { @include ajv-icon("%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3Cpath d='m9 13 2 2 4-4'/%3E"); }
+.ajv-i--check    { @include ajv-icon("%3Cpath d='M20 6 9 17l-5-5'/%3E"); }
+.ajv-i--x        { @include ajv-icon("%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E"); }
+.ajv-i--heart    { @include ajv-icon("%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/%3E"); }
+.ajv-i--alert    { @include ajv-icon("%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E"); }
+.ajv-i--hand     { @include ajv-icon("%3Cpath d='M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/%3E%3Cpath d='M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8'/%3E%3Cpath d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/%3E"); }
+.ajv-i--external { @include ajv-icon("%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E"); }
+
+// ---------- Contenedor ----------
+.ajv-l {
+  --l-blue: #1e3096;
+  --l-blue-2: #3b4fc0;
+  --l-teal: #1f8a7f;
+  --l-teal-bg: #e3f3f0;
+  --l-coral: #c2462e;
+  --l-coral-bg: #fbe9e4;
+  --l-amber: #b5651d;
+  --l-ink: #1d1b17;
+  --l-text: #3f3a33;
+  --l-muted: #6f685c;
+  --l-line: #e7e1d6;
+  --l-paper: #fffdf9;
+  color: var(--l-text);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.ajv-l > * + * { margin-top: 2rem; }
+.ajv-l h2, .ajv-l h3, .ajv-l h4 {
+  color: var(--l-ink);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.2 !important;
+  text-wrap: balance;
+}
+.ajv-l h3 { margin: 0 0 1rem; font-size: 1.6rem !important; }
+.ajv-l p { margin: 0 0 .75rem; }
+.ajv-l .ajv-l-eyebrow {
+  display: inline-block;
+  margin-bottom: .6rem;
+  color: var(--l-blue-2);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+// ---------- Portada de la lección ----------
+.ajv-l-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 2.25rem;
+  border-radius: 18px;
+  background:
+    radial-gradient(24rem 14rem at 100% 0%, rgba(120, 140, 255, .45), transparent 65%),
+    linear-gradient(135deg, #101a5c, #1e3096 60%, #2a3fb3);
+  color: #fff;
+}
+.ajv-l-hero::after {
+  content: "";
+  position: absolute;
+  right: -4rem;
+  bottom: -6rem;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .15);
+  box-shadow: 0 0 0 2.5rem rgba(255, 255, 255, .04), 0 0 0 5rem rgba(255, 255, 255, .03);
+}
+.ajv-l-hero h2 { margin: 0 0 .75rem; color: #fff !important; font-size: clamp(2rem, 4vw, 2.75rem) !important; }
+.ajv-l-hero p { max-width: 34rem; margin: 0; color: rgba(235, 239, 255, .9); font-size: 1.15rem; }
+.ajv-l-hero .ajv-l-eyebrow { color: #a9b3ea; }
+
+// ---------- Frase destacada ----------
+.ajv-l-lead {
+  margin: 0;
+  color: var(--l-blue);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+// ---------- Tarjetas con ícono ----------
+.ajv-l-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+.ajv-l-card {
+  padding: 1.5rem 1.35rem;
+  border: 1px solid var(--l-line);
+  border-radius: 16px;
+  background: var(--l-paper);
+  box-shadow: 0 1px 2px rgba(29, 27, 23, .04), 0 10px 24px -18px rgba(29, 27, 23, .25);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.ajv-l-card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(29, 27, 23, .05), 0 18px 32px -18px rgba(30, 48, 150, .35); }
+.ajv-l-card h4 { margin: .9rem 0 .4rem; font-size: 1.2rem !important; }
+.ajv-l-card p { margin: 0; font-size: .975rem; }
+.ajv-l-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  background: #eef0fb;
+  color: var(--l-blue);
+}
+.ajv-l-badge .ajv-i { width: 1.6rem; height: 1.6rem; }
+.ajv-l-badge--teal  { background: var(--l-teal-bg);  color: var(--l-teal); }
+.ajv-l-badge--coral { background: var(--l-coral-bg); color: var(--l-coral); }
+
+// ---------- Comparación Sí / No ----------
+.ajv-l-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--l-line);
+  border-radius: 18px;
+}
+.ajv-l-compare > div { padding: 1.5rem 1.5rem 1.25rem; }
+.ajv-l-compare h4 { margin: 0 0 1rem; font-size: 1.15rem !important; }
+.ajv-l-yes { background: var(--l-teal-bg); }
+.ajv-l-yes h4 { color: #0f5f57 !important; }
+.ajv-l-no  { background: var(--l-coral-bg); }
+.ajv-l-no h4 { color: #8f2f1d !important; }
+.ajv-l-list { margin: 0; padding: 0; list-style: none; }
+.ajv-l-list li {
+  position: relative;
+  margin: 0 0 .65rem;
+  padding-left: 2.1rem;
+  line-height: 1.45;
+}
+.ajv-l-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .05rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--l-teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / .8rem no-repeat;
+}
+.ajv-l-no .ajv-l-list li::before {
+  background: var(--l-coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / .75rem no-repeat;
+}
+.ajv-l-band {
+  margin-top: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 999px;
+  background: var(--l-blue);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+// ---------- Interactivo: «¿Qué es?» (details/summary) ----------
+.ajv-l-quiz { display: grid; gap: .6rem; }
+.ajv-l-q {
+  border: 1px solid var(--l-line);
+  border-radius: 14px;
+  background: var(--l-paper);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ajv-l-q[open] { border-color: #c9cff2; box-shadow: 0 10px 24px -18px rgba(30, 48, 150, .45); }
+.ajv-l-q > summary {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .95rem 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--l-ink);
+  font-weight: 600;
+}
+.ajv-l-q > summary::-webkit-details-marker { display: none; }
+.ajv-l-q > summary::after {
+  content: "Ver respuesta";
+  margin-left: auto;
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  background: #eef0fb;
+  color: var(--l-blue);
+  font-size: .75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ajv-l-q[open] > summary::after { content: "Ocultar"; background: #f3efe7; color: var(--l-muted); }
+.ajv-l-a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 1.15rem 1rem;
+  padding: .7rem .9rem;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.ajv-l-a--yes { background: var(--l-teal-bg); color: #0f5f57; }
+.ajv-l-a--no  { background: var(--l-coral-bg); color: #8f2f1d; }
+
+// ---------- Pasos numerados ----------
+.ajv-l-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  counter-reset: ajv-step;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ajv-l-steps > li {
+  position: relative;
+  padding: 1.35rem 1.25rem 1.25rem;
+  border: 1px solid var(--l-line);
+  border-radius: 16px;
+  background: var(--l-paper);
+  counter-increment: ajv-step;
+}
+.ajv-l-steps > li::before {
+  content: counter(ajv-step);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: .85rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e3096, #3b4fc0);
+  color: #fff;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 800;
+  box-shadow: 0 8px 18px -8px rgba(30, 48, 150, .6);
+}
+.ajv-l-steps h4 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .4rem; font-size: 1.1rem !important; }
+.ajv-l-steps h4 .ajv-i { color: var(--l-blue-2); width: 1.25rem; height: 1.25rem; }
+.ajv-l-steps p { margin: 0; font-size: .95rem; }
+
+// ---------- Flujo (etapas en fila) ----------
+.ajv-l-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ajv-l-flow > li {
+  position: relative;
+  padding: 1.25rem 1.15rem;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #e3f3f0, #e2e5f7);
+}
+.ajv-l-flow > li:nth-child(2) { background: linear-gradient(160deg, #dcebf2, #dfe3f7); }
+.ajv-l-flow > li:nth-child(3) { background: linear-gradient(160deg, #d6e3f3, #d9def6); }
+.ajv-l-flow > li:nth-child(4) { background: linear-gradient(160deg, #cdd8f2, #c9cff2); }
+.ajv-l-flow .ajv-i { width: 1.9rem; height: 1.9rem; color: var(--l-blue); }
+.ajv-l-flow h4 { margin: .7rem 0 .35rem; font-size: 1.1rem !important; }
+.ajv-l-flow p { margin: 0; font-size: .95rem; }
+.ajv-l-note {
+  padding: .85rem 1.25rem;
+  border: 1px solid #f0c9bd;
+  border-radius: 999px;
+  background: #fffaf8;
+  color: var(--l-ink);
+  text-align: center;
+}
+
+// ---------- Compromisos + cita ----------
+.ajv-l-split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25rem; align-items: stretch; }
+.ajv-l-checks { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.ajv-l-checks li {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--l-line);
+  border-left: 4px solid var(--l-teal);
+  border-radius: 12px;
+  background: var(--l-paper);
+  font-weight: 500;
+}
+.ajv-l-checks li .ajv-i { color: var(--l-teal); }
+.ajv-l-quote {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 2rem 1.75rem;
+  border-radius: 18px;
+  background: var(--l-blue);
+  color: #fff;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+}
+
+// ---------- Canal de denuncia ----------
+.ajv-l-channel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem;
+  border: 1px solid var(--l-line);
+  border-radius: 18px;
+  background: var(--l-paper);
+}
+.ajv-l-channel img { width: 8.5rem; height: 8.5rem; border-radius: 10px; }
+.ajv-l-btn,
+.ajv-l a.ajv-l-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .5rem;
+  padding: .75rem 1.15rem;
+  border-radius: 10px;
+  background: var(--l-blue);
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+.ajv-l-btn:hover { background: #17257a; }
+.ajv-l-btn .ajv-i { width: 1.1rem; height: 1.1rem; }
+
+// ---------- Video ----------
+.ajv-l-video {
+  overflow: hidden;
+  max-width: 36rem;
+  margin-inline: auto;
+  border-radius: 18px;
+  background: #10204f;
+  aspect-ratio: 1 / 1;
+}
+.ajv-l-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 767.98px) {
+  .ajv-l-compare, .ajv-l-split, .ajv-l-channel { grid-template-columns: 1fr; }
+  .ajv-l-hero { padding: 1.75rem 1.25rem; }
+  .ajv-l-q > summary { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ajv-l-card { transition: none; }
+}
+
+// En el libro: sin el título duplicado de Moodle encima de la portada de la lección
+.path-mod-book .book_content .ajv-l { margin-top: .5rem; }
