@@ -332,3 +332,15 @@ body.pagelayout-incourse .activity-header .alert-success {
 
 // Protocolo no violencia (curso 10): la página del video se etiqueta «Video», no «Lectura»
 body.path-course-view li#module-58 .activitytitle .media-body::after { content: "Video · 3 minutos"; }
+
+// Índice del curso: los nombres largos se leen completos (antes se cortaban
+// y "Operaciones principales · Alta / Traslado / Baja" quedaban iguales)
+.courseindex .courseindex-link,
+.courseindex .courseindex-section-title .courseindex-link,
+.courseindex .courseindex-item .courseindex-link {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.35 !important;
+}
+.courseindex .courseindex-item { align-items: flex-start !important; padding-top: .35rem !important; padding-bottom: .35rem !important; }
