@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Protocolo de prevención de la violencia y el acoso laboral">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Protocolo de prevención de la discriminación, la violencia y el acoso laboral">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#1e3096"/>
@@ -39,17 +39,11 @@
     <!-- texto -->
     <g font-family="'Plus Jakarta Sans', Inter, Arial, sans-serif" fill="#ffffff">
       <text x="64" y="92" font-size="18" font-weight="700" letter-spacing="3" fill="#a9b3ea">CAPACITACIÓN OBLIGATORIA</text>
-      <text x="64" y="150" font-size="44" font-weight="800">Protocolo de prevención</text>
-      <text x="64" y="202" font-size="44" font-weight="800">de la violencia y el</text>
-      <text x="64" y="254" font-size="44" font-weight="800">acoso laboral</text>
-      <g font-size="19" font-weight="600">
-        <rect x="64" y="292" width="118" height="40" rx="20" fill="#ffffff" fill-opacity=".14"/>
-        <text x="123" y="318" text-anchor="middle">Cuidado</text>
-        <rect x="194" y="292" width="118" height="40" rx="20" fill="#ffffff" fill-opacity=".14"/>
-        <text x="253" y="318" text-anchor="middle">Respeto</text>
-        <rect x="324" y="292" width="176" height="40" rx="20" fill="#ffffff" fill-opacity=".14"/>
-        <text x="412" y="318" text-anchor="middle">Canales claros</text>
-      </g>
+      <text x="64" y="140" font-size="40" font-weight="800">Protocolo de prevención</text>
+      <text x="64" y="188" font-size="40" font-weight="800">de la discriminación,</text>
+      <text x="64" y="236" font-size="40" font-weight="800">la violencia y el acoso</text>
+      <text x="64" y="284" font-size="40" font-weight="800">laboral</text>
+      <text x="64" y="330" font-size="18" font-weight="600" fill="#a9b3ea">Resolución MTESS N.º 195/2026</text>
       <text x="64" y="376" font-size="17" fill="#c9cff2">Disponible hasta el 10 de diciembre a las 18:00</text>
     </g>
   </g>
