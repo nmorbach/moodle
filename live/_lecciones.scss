@@ -732,3 +732,11 @@
 }
 .ajv-l-finish { display: flex; justify-content: flex-end; }
 .ajv-l > .ajv-l-finish { margin-top: 3rem !important; }
+
+// Grillas de 4 elementos: 2×2 en vez de 3+1 huérfano
+.ajv-l :is(.ajv-l-cards, .ajv-l-steps, .ajv-l-flow, .ajv-l-numgrid, .ajv-l-outcomes, .ajv-l-facts):has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+@media (max-width: 640px) {
+  .ajv-l :is(.ajv-l-cards, .ajv-l-steps, .ajv-l-flow, .ajv-l-numgrid, .ajv-l-outcomes, .ajv-l-facts) { grid-template-columns: 1fr !important; }
+}
