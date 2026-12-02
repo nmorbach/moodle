@@ -218,3 +218,19 @@ body#page-login-index .loginform h2.login-heading {
   font-size: .875rem !important;
   font-weight: 500 !important;
 }
+
+// Registro: la política de contraseña va DEBAJO del campo Contraseña
+// (Moodle la imprime entre Usuario y Contraseña y parecía hablar del usuario)
+#page-login-signup form.mform { display: flex !important; flex-direction: column; }
+#page-login-signup form.mform > #fitem_id_username { order: -2; }
+#page-login-signup form.mform > #fitem_id_password { order: -1; margin-bottom: .35rem !important; }
+#page-login-signup form.mform > #fitem_id_passwordpolicyinfo { order: 0; margin-top: 0 !important; margin-bottom: 1.25rem !important; }
+#page-login-signup #fitem_id_passwordpolicyinfo .form-control-static,
+#page-login-signup #fitem_id_passwordpolicyinfo .col-md-9,
+#page-login-signup #fitem_id_passwordpolicyinfo [data-fieldtype="static"] {
+  font-size: .82rem !important;
+  line-height: 1.45 !important;
+  opacity: .75;
+  padding-top: 0 !important;
+}
+#page-login-signup #fitem_id_passwordpolicyinfo .col-md-3 { display: none !important; }
