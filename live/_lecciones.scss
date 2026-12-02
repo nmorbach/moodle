@@ -740,3 +740,102 @@
 @media (max-width: 640px) {
   .ajv-l :is(.ajv-l-cards, .ajv-l-steps, .ajv-l-flow, .ajv-l-numgrid, .ajv-l-outcomes, .ajv-l-facts) { grid-template-columns: 1fr !important; }
 }
+
+// =====================================================================
+// Procedimientos de sistema (cursos Vierci One / D365)
+// =====================================================================
+
+// Ruta en D365: barra tipo menú del sistema
+.ajv-l-route {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem;
+  margin: 0 !important;
+  padding: .8rem 1.1rem !important;
+  border-radius: 12px;
+  background: #1c1d21;
+  color: #e7e9f5;
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.ajv-l-route > span:first-child {
+  margin-right: .35rem; padding: .2rem .55rem; border-radius: 6px;
+  background: rgba(255, 255, 255, .12); color: #a9b3ea;
+  font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.ajv-l-route b { color: #fff; font-weight: 700; }
+.ajv-l-route i { color: #8a8fa8; font-style: normal; }
+
+// Pasos de procedimiento (lista vertical numerada)
+.ajv-l .ajv-l-proc { display: grid; gap: .6rem; margin: 0; padding: 0 !important; list-style: none; counter-reset: ajv-proc; }
+.ajv-l .ajv-l-proc > li {
+  position: relative; counter-increment: ajv-proc;
+  padding: .95rem 1.15rem .95rem 3.6rem;
+  border: 1px solid var(--l-line); border-radius: 14px; background: var(--l-paper);
+  line-height: 1.55;
+}
+.ajv-l .ajv-l-proc > li::before {
+  content: counter(ajv-proc);
+  position: absolute; left: 1rem; top: .85rem;
+  display: grid; place-items: center; width: 1.85rem; height: 1.85rem; border-radius: 50%;
+  background: var(--l-blue); color: #fff; font-size: .85rem; font-weight: 800;
+}
+
+// Recuadros: Consejo (azul) · Nota (gris) · Importante (rojo) · Pendiente de definición (amarillo)
+.ajv-l-box {
+  --bx: #1e3096; --bx-bg: #eef0fb; --bx-ink: #17257a;
+  position: relative;
+  padding: 1.2rem 1.4rem 1.2rem 3.75rem !important;
+  border: 1px solid color-mix(in srgb, var(--bx) 22%, transparent);
+  border-radius: 14px;
+  background: var(--bx-bg);
+  line-height: 1.6;
+}
+.ajv-l-box::before {
+  content: ""; position: absolute; left: 1.25rem; top: 1.2rem;
+  width: 1.5rem; height: 1.5rem; background: var(--bx);
+  -webkit-mask: var(--bx-icon) center / contain no-repeat; mask: var(--bx-icon) center / contain no-repeat;
+}
+.ajv-l-box > strong:first-child {
+  display: block; margin-bottom: .25rem; color: var(--bx-ink);
+  font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.ajv-l-box p { margin: 0 !important; color: var(--l-ink); }
+.ajv-l-box--consejo    { --bx: #1e3096; --bx-bg: #eef0fb; --bx-ink: #17257a;
+  --bx-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E"); }
+.ajv-l-box--nota       { --bx: #57514a; --bx-bg: #f1efea; --bx-ink: #3f3a33;
+  --bx-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E"); }
+.ajv-l-box--importante { --bx: #b42318; --bx-bg: #fef1ef; --bx-ink: #912018;
+  --bx-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E"); }
+.ajv-l-box--pendiente  { --bx: #b54708; --bx-bg: #fef6e0; --bx-ink: #93370d;
+  --bx-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E"); }
+// Varios recuadros seguidos: más juntos
+.ajv-l > .ajv-l-box + .ajv-l-box { margin-top: .85rem !important; }
+
+// Figuras (capturas del sistema)
+.ajv-l-fig { margin: 0; }
+.ajv-l-fig a { display: block; border: 1px solid var(--l-line); border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 10px 28px -18px rgba(28, 29, 33, .45); }
+.ajv-l-fig img { display: block; width: 100%; height: auto; }
+.ajv-l-fig .ajv-l-figcap { margin: .6rem .25rem 0 !important; color: var(--l-muted); font-size: .9rem; line-height: 1.45; }
+.ajv-l-fig .ajv-l-figcap b { color: var(--l-ink); }
+.ajv-l-figs { display: grid; gap: 1.75rem; }
+.ajv-l-fig--small { max-width: 34rem; }
+
+// Subtítulo dentro de un capítulo
+.ajv-l .ajv-l-h4 { margin: 0 !important; color: var(--l-ink); font-size: 1.2rem !important; }
+.ajv-l > .ajv-l-h4 + * { margin-top: 1rem !important; }
+.ajv-l > .ajv-l-route + * { margin-top: 1.25rem !important; }
+
+// Estados del activo (pastillas)
+.ajv-l-state { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.ajv-l-state--gris   { background: #e9e6df; color: #3f3a33; }
+.ajv-l-state--azul   { background: #1e3096; color: #fff; }
+.ajv-l-state--ambar  { background: #f5a524; color: #3a2402; }
+.ajv-l-state--verde  { background: #dcfae6; color: #067647; }
+.ajv-l-state--rojo   { background: #fee4e2; color: #b42318; }
+
+// Video en preparación
+.ajv-l-soon { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; padding: 1.5rem 1.6rem !important; border: 1px dashed #c9cff2; border-radius: 16px; background: #f6f7fd; }
+.ajv-l-soon::before {
+  content: ""; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #1e3096 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") 58% center / 1.4rem no-repeat;
+}
+.ajv-l-soon p { margin: 0 !important; }
+.ajv-l-soon p + p { margin-top: .25rem !important; color: var(--l-muted); }
