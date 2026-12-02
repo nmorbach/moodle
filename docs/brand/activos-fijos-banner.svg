@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Activos Fijos en Dynamics 365 – Usuarios finales">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3096"/><stop offset="1" stop-color="#17257a"/></linearGradient>
+    <clipPath id="c"><rect width="1200" height="420" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="1200" height="420" fill="url(#bg)"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="2">
+      <circle cx="930" cy="210" r="150"/><circle cx="930" cy="210" r="210"/><circle cx="930" cy="210" r="270"/><circle cx="930" cy="210" r="330"/>
+    </g>
+    <!-- circuito: Alta → Traslado → Baja -->
+    <g transform="translate(930 210)" font-family="'Plus Jakarta Sans', Inter, Arial, sans-serif">
+      <path d="M-150 -6 H150" stroke="#ffffff" stroke-opacity=".3" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <!-- Alta -->
+      <g transform="translate(-170 0)">
+        <circle r="58" fill="#ffffff"/>
+        <path d="M-22 -8 L0 -20 L22 -8 L22 18 L0 30 L-22 18 Z" fill="#1e3096"/>
+        <path d="M-22 -8 L0 4 L22 -8 M0 4 V30" fill="none" stroke="#a9b3ea" stroke-width="3"/>
+        <circle cx="30" cy="-34" r="15" fill="#8ebcff"/><path d="M30 -41 V-27 M23 -34 H37" stroke="#1e3096" stroke-width="3.5" stroke-linecap="round"/>
+        <text y="92" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Alta</text>
+      </g>
+      <!-- Traslado -->
+      <g>
+        <circle r="58" fill="#a9b3ea"/>
+        <path d="M-24 -10 H18 M8 -20 L18 -10 L8 0" fill="none" stroke="#1e3096" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 14 H-18 M-8 4 L-18 14 L-8 24" fill="none" stroke="#1e3096" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text y="92" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Traslado</text>
+      </g>
+      <!-- Baja -->
+      <g transform="translate(170 0)">
+        <circle r="58" fill="#8ebcff"/>
+        <rect x="-22" y="-18" width="44" height="40" rx="5" fill="#1e3096"/>
+        <rect x="-27" y="-26" width="54" height="10" rx="3" fill="#1e3096"/>
+        <path d="M-8 -2 V12 M8 -2 V12" stroke="#8ebcff" stroke-width="4" stroke-linecap="round"/>
+        <text y="92" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Baja</text>
+      </g>
+    </g>
+    <g font-family="'Plus Jakarta Sans', Inter, Arial, sans-serif" fill="#ffffff">
+      <text x="64" y="170" font-size="46" font-weight="800">Activos Fijos en</text>
+      <text x="64" y="224" font-size="46" font-weight="800">Dynamics 365</text>
+      <text x="64" y="276" font-size="22" font-weight="600" fill="#a9b3ea">Usuarios finales · Vierci One</text>
+    </g>
+  </g>
+</svg>
