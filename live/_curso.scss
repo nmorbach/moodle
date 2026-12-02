@@ -30,21 +30,7 @@ body.path-course-view #page-header .page-header-headings {
   flex-direction: column;
   gap: .75rem;
 }
-body.path-course-view #page-header .page-header-headings::before {
-  content: "Curso" !important;
-  display: inline-flex !important;
-  align-self: flex-start;
-  padding: .3rem .75rem;
-  border: 1px solid rgba(255, 255, 255, .22);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .1);
-  color: #dfe4ff;
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  backdrop-filter: blur(6px);
-}
+body.path-course-view #page-header .page-header-headings::before { content: none !important; display: none !important; }
 body.path-course-view #page-header .page-header-headings h1 {
   max-width: 24ch;
   color: #fff !important;
