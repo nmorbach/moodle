@@ -820,7 +820,8 @@
 .ajv-l-fig--small { max-width: 34rem; }
 
 // Subtítulo dentro de un capítulo
-.ajv-l .ajv-l-h4 { margin: 0 !important; color: var(--l-ink); font-size: 1.2rem !important; }
+.ajv-l .ajv-l-h4 { margin-bottom: 0 !important; color: var(--l-ink); font-size: 1.2rem !important; }
+.ajv-l > * + .ajv-l-h4 { margin-top: 3rem !important; }
 .ajv-l > .ajv-l-h4 + * { margin-top: 1rem !important; }
 .ajv-l > .ajv-l-route + * { margin-top: 1.25rem !important; }
 
