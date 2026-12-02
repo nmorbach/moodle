@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Protocolo de prevención de la violencia y el acoso laboral">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3096"/>
+      <stop offset="1" stop-color="#17257a"/>
+    </linearGradient>
+    <clipPath id="c"><rect width="1200" height="420" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="1200" height="420" fill="url(#bg)"/>
+    <!-- textura de anillos -->
+    <g fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="2">
+      <circle cx="930" cy="210" r="150"/>
+      <circle cx="930" cy="210" r="210"/>
+      <circle cx="930" cy="210" r="270"/>
+      <circle cx="930" cy="210" r="330"/>
+    </g>
+    <!-- personas: tres figuras unidas -->
+    <g transform="translate(930 228)">
+      <g fill="#a9b3ea">
+        <circle cx="-120" cy="-62" r="30"/>
+        <path d="M-180 70c0-46 27-80 60-80s60 34 60 80z"/>
+      </g>
+      <g fill="#8ebcff">
+        <circle cx="120" cy="-62" r="30"/>
+        <path d="M60 70c0-46 27-80 60-80s60 34 60 80z"/>
+      </g>
+      <g fill="#ffffff">
+        <circle cx="0" cy="-88" r="38"/>
+        <path d="M-76 70c0-60 34-104 76-104s76 44 76 104z"/>
+      </g>
+      <!-- escudo -->
+      <g transform="translate(0 -4)">
+        <path d="M0-22l34 12v22c0 22-15 38-34 46c-19-8-34-24-34-46v-22z" fill="#1e3096"/>
+        <path d="M-13 12l9 9l18-20" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <rect x="-200" y="70" width="400" height="6" rx="3" fill="#ffffff" fill-opacity=".25"/>
+    </g>
+    <!-- texto -->
+    <g font-family="'Plus Jakarta Sans', Inter, Arial, sans-serif" fill="#ffffff">
+      <text x="64" y="92" font-size="18" font-weight="700" letter-spacing="3" fill="#a9b3ea">CAPACITACIÓN OBLIGATORIA</text>
+      <text x="64" y="150" font-size="44" font-weight="800">Protocolo de prevención</text>
+      <text x="64" y="202" font-size="44" font-weight="800">de la violencia y el</text>
+      <text x="64" y="254" font-size="44" font-weight="800">acoso laboral</text>
+      <g font-size="19" font-weight="600">
+        <rect x="64" y="292" width="118" height="40" rx="20" fill="#ffffff" fill-opacity=".14"/>
+        <text x="123" y="318" text-anchor="middle">Cuidado</text>
+        <rect x="194" y="292" width="118" height="40" rx="20" fill="#ffffff" fill-opacity=".14"/>
+        <text x="253" y="318" text-anchor="middle">Respeto</text>
+        <rect x="324" y="292" width="176" height="40" rx="20" fill="#ffffff" fill-opacity=".14"/>
+        <text x="412" y="318" text-anchor="middle">Canales claros</text>
+      </g>
+      <text x="64" y="376" font-size="17" fill="#c9cff2">Disponible hasta el 10 de diciembre a las 18:00</text>
+    </g>
+  </g>
+</svg>
