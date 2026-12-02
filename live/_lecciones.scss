@@ -697,3 +697,38 @@
 .ajv-l-bullets > li::before { content: none !important; }
 // Canal de denuncia con texto
 .ajv-l-channel p { margin: .35rem 0 .75rem; }
+
+// ── Ritmo vertical definitivo ─────────────────────────────────────────────
+// `.ajv-l p` y los `margin: 0` de cada componente le ganaban a `.ajv-l > * + *`
+// y dejaban notas, bandas y avisos pegados a las tarjetas. Esto manda siempre.
+.ajv-l > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+.ajv-l > * + * { margin-top: 2.5rem !important; }
+// Encabezado (eyebrow + título) → primer bloque: más cerca
+.ajv-l > div:not([class]) + * { margin-top: 1.5rem !important; }
+.ajv-l > div:not([class]) > h3:last-child,
+.ajv-l > div:not([class]) > h2:last-child { margin-bottom: 0 !important; }
+// Bloques de cierre (nota, banda, callout) tras una grilla: aire extra
+.ajv-l > :is(.ajv-l-cards, .ajv-l-steps, .ajv-l-flow, .ajv-l-numgrid, .ajv-l-outcomes, .ajv-l-compare, .ajv-l-facts)
+  + :is(.ajv-l-note, .ajv-l-band, .ajv-l-callout, p) { margin-top: 2.75rem !important; }
+// Párrafos sueltos dentro de .ajv-l
+.ajv-l > p + p { margin-top: 1rem !important; }
+// Que el texto nunca toque bordes en bloques destacados
+.ajv-l-note, .ajv-l-band { padding: 1.5rem 2rem !important; line-height: 1.6; }
+.ajv-l-callout { padding: 1.5rem 1.75rem !important; }
+// Contenido de libro: aire debajo antes de la navegación
+.path-mod-book .book_content { padding-bottom: 2.5rem !important; }
+
+// ── Navegación del libro: al pie solo se avanza ───────────────────────────
+.path-mod-book .book_content + .tertiary-navigation .navitem:not(.ml-auto) { display: none !important; }
+.path-mod-book .book_content + .tertiary-navigation .row { justify-content: flex-end; }
+.path-mod-book .book_content + .tertiary-navigation .navitem.ml-auto .btn,
+.ajv-l-finish .btn {
+  padding: .8rem 1.6rem !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: #1e3096 !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+.ajv-l-finish { display: flex; justify-content: flex-end; }
+.ajv-l > .ajv-l-finish { margin-top: 3rem !important; }
