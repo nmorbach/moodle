@@ -38,13 +38,12 @@
     </g>
     <!-- texto -->
     <g font-family="'Plus Jakarta Sans', Inter, Arial, sans-serif" fill="#ffffff">
-      <text x="64" y="92" font-size="18" font-weight="700" letter-spacing="3" fill="#a9b3ea">CAPACITACIÓN OBLIGATORIA</text>
-      <text x="64" y="140" font-size="40" font-weight="800">Protocolo de prevención</text>
-      <text x="64" y="188" font-size="40" font-weight="800">de la discriminación,</text>
-      <text x="64" y="236" font-size="40" font-weight="800">la violencia y el acoso</text>
-      <text x="64" y="284" font-size="40" font-weight="800">laboral</text>
-      <text x="64" y="330" font-size="18" font-weight="600" fill="#a9b3ea">Resolución MTESS N.º 195/2026</text>
-      <text x="64" y="376" font-size="17" fill="#c9cff2">Disponible hasta el 10 de diciembre a las 18:00</text>
+      <text x="64" y="112" font-size="40" font-weight="800">Protocolo de prevención</text>
+      <text x="64" y="160" font-size="40" font-weight="800">de la discriminación,</text>
+      <text x="64" y="208" font-size="40" font-weight="800">la violencia y el acoso</text>
+      <text x="64" y="256" font-size="40" font-weight="800">laboral</text>
+      <text x="64" y="304" font-size="18" font-weight="600" fill="#a9b3ea">Resolución MTESS N.º 195/2026</text>
+      <text x="64" y="344" font-size="17" fill="#c9cff2">Disponible hasta el 10 de diciembre a las 18:00</text>
     </g>
   </g>
 </svg>
