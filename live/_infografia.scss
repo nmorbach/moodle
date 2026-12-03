@@ -163,3 +163,12 @@ body.course-9 .ajv-x-map > li.is-here > span:first-child { background: linear-gr
 .ajv-x-mascot--dyna { background: linear-gradient(180deg, #ffffff 0%, #f3ecff 100%); border-color: #e4d4ff; }
 .ajv-x-mascot--dyna b { color: #6C2BD9; }
 .ajv-x-head__ic img { width: 3.4rem; height: auto; }
+
+// Ajustes de ritmo: etiquetas de sección con aire arriba
+.ajv-l > .ajv-x-label { margin-top: 3rem !important; }
+.ajv-l > .ajv-x-head + * { margin-top: 2rem !important; }
+.ajv-x-map > li > span:last-child { color: #5b6b85; font-size: .85rem; }
+.ajv-x-map > li { gap: .3rem; }
+.ajv-x-map > li > b { margin-top: .3rem; }
+.ajv-x-head .ajv-x-head__ic:has(img) { width: 5.5rem; height: 5.5rem; background: rgba(255,255,255,.1); border-radius: 50%; overflow: hidden; align-items: end; }
+.ajv-x-head .ajv-x-head__ic img { width: 4.6rem; margin-bottom: -.3rem; }
