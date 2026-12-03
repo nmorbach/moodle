@@ -163,7 +163,7 @@
     background: #fff; border: 2px solid #e3e8f0; border-radius: 14px;
     cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s, transform .15s;
   }
-  .que .answer > div:hover { border-color: var(--m-b2, #3b5bdb); background: var(--m-soft, #eef1fd); transform: translateX(3px); }
+  .que .answer > div:hover { border-color: var(--m-b2, #3b5bdb); background: var(--m-soft, #eef1fd); }
   .que .answer > div:has(input:checked) {
     border-color: var(--m-b, #1e3096); background: var(--m-soft, #eef1fd);
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--m-b, #1e3096) 14%, transparent);
@@ -241,3 +241,5 @@
   .que .answer [data-region="answer-label"] { width: 100% !important; align-items: center; }
   .que .answer > div:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--m-b, #1e3096) 40%, transparent); outline-offset: 2px; }
 }
+
+#page-mod-quiz-attempt .que .ablock, #page-mod-quiz-review .que .ablock { overflow: visible !important; padding: 4px; margin: -4px; }
