@@ -1,0 +1,101 @@
+// ============================================================
+// 30. INICIO DE CUESTIONARIO — tarjeta con datos clave y botón grande
+// Aplica a toda página de inicio de cuestionario (#page-mod-quiz-view).
+// ============================================================
+#page-mod-quiz-view #region-main {
+  margin-top: 2rem;
+  padding: 2.25rem clamp(1.25rem, 4vw, 3rem) 2.5rem !important;
+  border: 1px solid var(--m-line, #e3e8f0);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 30px 60px -44px rgba(15, 23, 42, .35);
+}
+// Banda superior con ícono
+#page-mod-quiz-view #region-main::before {
+  content: "Evaluación";
+  display: flex; align-items: center; gap: .75rem;
+  margin: -2.25rem calc(-1 * clamp(1.25rem, 4vw, 3rem)) 1.75rem;
+  padding: 1.6rem clamp(1.25rem, 4vw, 3rem) 1.6rem calc(clamp(1.25rem, 4vw, 3rem) + 3.6rem);
+  border-radius: 24px 24px 0 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11l3 3L22 4'/%3E%3Cpath d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/%3E%3C/svg%3E") clamp(1.25rem, 4vw, 3rem) center / 2.4rem no-repeat,
+    var(--m-hero, linear-gradient(120deg, #0b1437, #1e3096));
+  color: #fff;
+  font-family: var(--m-font-head, inherit);
+  font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em;
+}
+// Requisitos de finalización: chips discretos
+#page-mod-quiz-view .activity-header { margin: 0 0 1rem !important; }
+#page-mod-quiz-view .activity-header .badge {
+  padding: .35rem .8rem !important;
+  border: 1px solid var(--m-line, #e3e8f0) !important;
+  border-radius: 999px !important;
+  background: var(--m-soft, #eef1fd) !important;
+  color: var(--m-b, #1e3096) !important;
+  font-size: .78rem !important;
+}
+#page-mod-quiz-view .activity-header .badge::before { display: none !important; }
+#page-mod-quiz-view .activity-description { margin: 0 0 1.5rem !important; color: #475569; font-size: 1rem; }
+#page-mod-quiz-view .activity-description p { margin: 0; }
+
+// Contenido: datos → botón → intentos
+#page-mod-quiz-view div[role="main"] { display: flex; flex-direction: column; gap: 1.75rem; }
+#page-mod-quiz-view div[role="main"] > .quizinfo { order: 1; }
+#page-mod-quiz-view div[role="main"] > .tertiary-navigation { order: 2; }
+#page-mod-quiz-view div[role="main"] > * { order: 3; }
+
+// Datos clave como tarjetas
+#page-mod-quiz-view .quizinfo {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem;
+  padding: 0 !important;
+}
+#page-mod-quiz-view .quizinfo p {
+  position: relative;
+  margin: 0 !important;
+  padding: 1.1rem 1.1rem 1.1rem 4.1rem !important;
+  border: 1px solid var(--m-line, #e3e8f0);
+  border-radius: 16px;
+  background: #fff;
+  color: #0f172a; font-weight: 600; line-height: 1.35;
+  text-align: left !important;
+  box-shadow: 0 14px 28px -24px rgba(15, 23, 42, .45);
+}
+#page-mod-quiz-view .quizinfo p::before {
+  content: ""; position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+  width: 2.4rem; height: 2.4rem; border-radius: 12px;
+  background: var(--m-soft, #eef1fd) center / 1.2rem no-repeat;
+}
+#page-mod-quiz-view .quizinfo p:nth-child(3n+1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D6EFD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E"); }
+#page-mod-quiz-view .quizinfo p:nth-child(3n+2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D6EFD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='M18 17V9M13 17V5M8 17v-3'/%3E%3C/svg%3E"); }
+#page-mod-quiz-view .quizinfo p:nth-child(3n)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D6EFD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='6'/%3E%3Cpath d='M15.5 13 17 22l-5-3-5 3 1.5-9'/%3E%3C/svg%3E"); }
+
+// Botón principal grande
+#page-mod-quiz-view .tertiary-navigation { padding: 0 !important; }
+#page-mod-quiz-view .tertiary-navigation .row { justify-content: center; margin: 0; }
+#page-mod-quiz-view .quizstartbuttondiv { width: 100%; }
+#page-mod-quiz-view .quizstartbuttondiv form { display: flex; justify-content: center; }
+#page-mod-quiz-view .quizstartbuttondiv .btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+  min-width: min(100%, 320px);
+  padding: 1rem 2rem !important;
+  border-radius: 16px !important;
+  font-size: 1.05rem; font-weight: 700;
+  box-shadow: 0 18px 32px -18px var(--m-b, #1e3096) !important;
+}
+#page-mod-quiz-view .quizstartbuttondiv .btn-primary::before {
+  content: ""; width: 1.1rem; height: 1.1rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 4v16l13-8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+// Resumen de intentos anteriores y calificación
+#page-mod-quiz-view .quizattempt:empty { display: none; }
+#page-mod-quiz-view .quizattemptsummary,
+#page-mod-quiz-view table.generaltable {
+  overflow: hidden; border: 1px solid var(--m-line, #e3e8f0) !important; border-radius: 16px; border-collapse: separate !important; border-spacing: 0;
+}
+#page-mod-quiz-view table.generaltable th { background: var(--m-ink, #0b1437) !important; color: #fff !important; border: 0 !important; }
+#page-mod-quiz-view table.generaltable td { border-top: 1px solid #edf1f7 !important; }
+#page-mod-quiz-view #feedback, #page-mod-quiz-view .quizgradefeedback {
+  padding: 1.1rem 1.25rem; border-radius: 16px; background: var(--m-soft, #eef1fd); color: #0f172a;
+}
+#page-mod-quiz-view #feedback h3 { font-size: 1.1rem !important; }
