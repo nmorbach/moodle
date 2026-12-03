@@ -1,0 +1,120 @@
+// =====================================================================
+// Infografías de lección (azul y blanco) — cursos de sistema (Vierci One)
+// Menos texto a la vista; el detalle queda en desplegables.
+// =====================================================================
+
+// ── Íconos (máscaras CSS: el purificador de Moodle quita los <svg>) ────
+@function ic($p) { @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E#{$p}%3C/svg%3E"); }
+$icons: (
+  plus:     "%3Cpath d='M12 5v14M5 12h14'/%3E",
+  layers:   "%3Cpath d='m12 2 9 5-9 5-9-5 9-5z'/%3E%3Cpath d='m3 12 9 5 9-5'/%3E%3Cpath d='m3 17 9 5 9-5'/%3E",
+  tag:      "%3Cpath d='M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z'/%3E%3Ccircle cx='7.5' cy='7.5' r='1.5'/%3E",
+  cpu:      "%3Crect x='5' y='5' width='14' height='14' rx='2'/%3E%3Cpath d='M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4'/%3E",
+  shield:   "%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E",
+  pin:      "%3Cpath d='M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E",
+  clip:     "%3Cpath d='m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5'/%3E",
+  save:     "%3Cpath d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z'/%3E%3Cpath d='M17 21v-8H7v8M7 3v5h8'/%3E",
+  book:     "%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z'/%3E%3Cpath d='M20 17v5H6.5A2.5 2.5 0 0 1 4 19.5'/%3E",
+  cart:     "%3Ccircle cx='9' cy='21' r='1'/%3E%3Ccircle cx='20' cy='21' r='1'/%3E%3Cpath d='M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6'/%3E",
+  check:    "%3Cpath d='M22 11.1V12a10 10 0 1 1-5.9-9.1'/%3E%3Cpath d='M22 4 12 14l-3-3'/%3E",
+  file:     "%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M16 13H8M16 17H8'/%3E",
+  box:      "%3Cpath d='M21 8 12 3 3 8v8l9 5 9-5z'/%3E%3Cpath d='m3 8 9 5 9-5M12 13v8'/%3E",
+  alert:    "%3Cpath d='m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E",
+  bulb:     "%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5A6 6 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6M10 22h4'/%3E",
+  copy:     "%3Crect x='9' y='9' width='13' height='13' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E",
+  receipt:  "%3Cpath d='M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2z'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5'/%3E",
+  truck:    "%3Cpath d='M1 3h15v13H1zM16 8h4l3 3v5h-7'/%3E%3Ccircle cx='5.5' cy='18.5' r='2.5'/%3E%3Ccircle cx='18.5' cy='18.5' r='2.5'/%3E",
+  calendar: "%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E",
+  percent:  "%3Cpath d='M19 5 5 19'/%3E%3Ccircle cx='6.5' cy='6.5' r='2.5'/%3E%3Ccircle cx='17.5' cy='17.5' r='2.5'/%3E",
+  search:   "%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E",
+  undo:     "%3Cpath d='M3 7v6h6'/%3E%3Cpath d='M21 17a9 9 0 0 0-15-6.7L3 13'/%3E",
+  send:     "%3Cpath d='m22 2-7 20-4-9-9-4z'/%3E%3Cpath d='M22 2 11 13'/%3E",
+);
+.ajv-ic { display: inline-block; width: 1.5rem; height: 1.5rem; background: currentColor; flex: none; }
+@each $n, $p in $icons {
+  .ajv-ic--#{$n} { -webkit-mask: ic($p) center / contain no-repeat; mask: ic($p) center / contain no-repeat; }
+}
+
+$ib: #1e3096; $ib2: #3b4fc0; $il: #eef0fb; $il2: #dfe3f8;
+
+// ── Encabezado de lección: banda azul con ícono grande ───────────────
+.ajv-x-head {
+  display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center;
+  padding: 1.6rem 1.8rem !important; border-radius: 20px;
+  background: linear-gradient(135deg, $ib 0%, #17257a 100%); color: #fff;
+  position: relative; overflow: hidden;
+}
+.ajv-x-head::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; border: 28px solid rgba(255,255,255,.06); }
+.ajv-x-head .ajv-x-head__ic { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 16px; background: rgba(255,255,255,.12); }
+.ajv-x-head .ajv-x-head__ic .ajv-ic { width: 2rem; height: 2rem; background: #fff; }
+.ajv-x-head small { display: block; color: #a9b3ea; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.ajv-x-head strong { display: block; margin-top: .2rem; color: #fff; font-size: 1.5rem; line-height: 1.2; }
+.ajv-x-head p { margin: .45rem 0 0 !important; color: #dfe3f8 !important; font-size: .98rem; }
+
+// ── Recorrido del módulo (L1 → L4) ───────────────────────────────────
+.ajv-x-map { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 0; margin: 0; padding: 0 !important; list-style: none; counter-reset: x; }
+.ajv-x-map > li { position: relative; display: grid; justify-items: center; gap: .55rem; padding: 0 .5rem; text-align: center; color: #57514a; font-size: .9rem; line-height: 1.3; }
+.ajv-x-map > li::before { content: ""; position: absolute; top: 1.9rem; left: 50%; width: 100%; height: 3px; background: $il2; z-index: 0; }
+.ajv-x-map > li:last-child::before { display: none; }
+.ajv-x-map > li > span:first-child { position: relative; z-index: 1; display: grid; place-items: center; width: 3.8rem; height: 3.8rem; border-radius: 50%; background: #fff; border: 3px solid $il2; color: $ib; }
+.ajv-x-map > li.is-here > span:first-child { background: $ib; border-color: $ib; color: #fff; box-shadow: 0 0 0 6px rgba(30,48,150,.12); }
+.ajv-x-map > li > span:first-child .ajv-ic { width: 1.6rem; height: 1.6rem; }
+.ajv-x-map > li b { color: #1d1b17; font-size: .95rem; }
+.ajv-x-map > li.is-here b { color: $ib; }
+
+// ── Pasos visuales (tiles con ícono, número y frase corta) ───────────
+.ajv-x-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0 !important; list-style: none; counter-reset: xs; }
+.ajv-x-steps > li {
+  counter-increment: xs; position: relative;
+  display: flex; flex-direction: column; gap: .6rem;
+  padding: 1.25rem 1.1rem 1rem !important; border-radius: 18px;
+  background: #fff; border: 1px solid $il2; box-shadow: 0 14px 30px -24px rgba(30,48,150,.55);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.ajv-x-steps > li:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -22px rgba(30,48,150,.6); }
+.ajv-x-steps > li::before {
+  content: counter(xs); position: absolute; top: .9rem; right: 1rem;
+  color: $il2; font-size: 2.2rem; font-weight: 800; line-height: 1;
+}
+.ajv-x-steps .ajv-x-ic { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: $il; color: $ib; }
+.ajv-x-steps .ajv-x-ic .ajv-ic { width: 1.5rem; height: 1.5rem; }
+.ajv-x-steps > li > b { color: #1d1b17; font-size: 1.05rem; line-height: 1.25; }
+.ajv-x-steps > li > span:not(.ajv-x-ic) { color: #57514a; font-size: .9rem; line-height: 1.4; }
+.ajv-x-steps > li.is-final { background: $ib; border-color: $ib; }
+.ajv-x-steps > li.is-final::before { color: rgba(255,255,255,.18); }
+.ajv-x-steps > li.is-final .ajv-x-ic { background: rgba(255,255,255,.14); color: #fff; }
+.ajv-x-steps > li.is-final > b, .ajv-x-steps > li.is-final > span:not(.ajv-x-ic) { color: #fff; }
+.ajv-x-steps details { margin-top: auto; }
+.ajv-x-steps details summary { cursor: pointer; list-style: none; color: $ib; font-size: .82rem; font-weight: 700; }
+.ajv-x-steps details summary::-webkit-details-marker { display: none; }
+.ajv-x-steps details summary::after { content: " ▾"; }
+.ajv-x-steps details[open] summary::after { content: " ▴"; }
+.ajv-x-steps details p { margin: .45rem 0 0 !important; color: #3f3a33; font-size: .88rem; line-height: 1.45; }
+.ajv-x-steps > li.is-final details summary { color: #c9cff2; }
+.ajv-x-steps > li.is-final details p { color: #fff; }
+@media (max-width: 900px) { .ajv-x-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ajv-x-steps { grid-template-columns: 1fr; } .ajv-x-map { grid-template-columns: repeat(2, 1fr); row-gap: 1.25rem; } .ajv-x-map > li::before { display: none; } }
+
+// ── Resultado / estado final ─────────────────────────────────────────
+.ajv-x-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem 1rem; padding: 1.1rem 1.25rem !important; border-radius: 16px; background: $il; color: #1d1b17; font-weight: 600; }
+.ajv-x-result .ajv-ic { color: $ib; }
+
+// ── Fichas de datos (chips) ──────────────────────────────────────────
+.ajv-x-panel { display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.25rem; padding: 1.4rem 1.5rem !important; border-radius: 18px; border: 1px solid $il2; background: #fff; }
+.ajv-x-panel > .ajv-x-ic { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: $ib; color: #fff; }
+.ajv-x-panel--warn > .ajv-x-ic { background: #b42318; }
+.ajv-x-panel--tip > .ajv-x-ic { background: $il; color: $ib; }
+.ajv-x-panel b { display: block; color: #1d1b17; font-size: 1.05rem; }
+.ajv-x-panel p { margin: .3rem 0 0 !important; color: #57514a; }
+.ajv-x-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0 0 !important; padding: 0 !important; list-style: none; }
+.ajv-x-chips > li { padding: .35rem .75rem; border-radius: 999px; background: $il; color: $ib; font-size: .85rem; font-weight: 700; }
+.ajv-x-panel--warn .ajv-x-chips > li { background: #fef1ef; color: #912018; }
+
+// ── Galería de capturas (miniaturas ampliables) ──────────────────────
+.ajv-x-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.ajv-x-gallery .ajv-l-fig .ajv-l-figcap { font-size: .8rem; }
+.ajv-x-gallery .ajv-l-fig a { aspect-ratio: 16 / 10; }
+.ajv-x-gallery .ajv-l-fig img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+@media (max-width: 720px) { .ajv-x-gallery { grid-template-columns: 1fr; } }
+.ajv-x-label { margin: 0 !important; color: $ib; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.ajv-l > .ajv-x-label + * { margin-top: .9rem !important; }
