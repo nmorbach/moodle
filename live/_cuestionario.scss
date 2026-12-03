@@ -217,3 +217,27 @@
 }
 #page-mod-quiz-summary table.quizsummaryofattempt th { background: var(--m-ink, #0b1437) !important; color: #fff !important; border: 0 !important; }
 #page-mod-quiz-summary .submitbtns .btn { border-radius: 14px !important; font-weight: 700; }
+
+// Toda la fila es clicable: el input se estira encima y se dibuja un selector propio.
+#page-mod-quiz-attempt, #page-mod-quiz-review {
+  .que .answer > div[class^="r"], .que .answer > div[class*=" r"] { position: relative; }
+  .que .answer > div > input[type="radio"], .que .answer > div > input[type="checkbox"] {
+    position: absolute !important; inset: 0; width: 100% !important; height: 100% !important;
+    margin: 0 !important; opacity: 0; cursor: pointer; z-index: 2;
+  }
+  .que .answer [data-region="answer-label"]::before {
+    content: ""; flex: none; order: -1; width: 1.35rem; height: 1.35rem; margin-right: .8rem;
+    border: 2px solid #b6c0d0; border-radius: 50%; background: #fff; transition: all .15s;
+  }
+  .que .answer > div:has(input[type="checkbox"]) [data-region="answer-label"]::before { border-radius: 7px; }
+  .que .answer > div:hover [data-region="answer-label"]::before { border-color: var(--m-b, #1e3096); }
+  .que .answer > div:has(input[type="radio"]:checked) [data-region="answer-label"]::before {
+    border-color: var(--m-b, #1e3096); background: radial-gradient(circle, var(--m-b, #1e3096) 0 42%, #fff 46%);
+  }
+  .que .answer > div:has(input[type="checkbox"]:checked) [data-region="answer-label"]::before {
+    border-color: var(--m-b, #1e3096);
+    background: var(--m-b, #1e3096) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / 80% no-repeat;
+  }
+  .que .answer [data-region="answer-label"] { width: 100% !important; align-items: center; }
+  .que .answer > div:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--m-b, #1e3096) 40%, transparent); outline-offset: 2px; }
+}
