@@ -72,7 +72,7 @@ nav.navbar.fixed-top.bg-white {
   &:hover { background: #f4f6fb !important; }
 }
 .courseindex .courseindex-item:not(.courseindex-section-title) {
-  margin: .1rem 0 .1rem 1.15rem;
+  margin: .1rem 0 .1rem .35rem;
   padding: .45rem .65rem !important;
   border-radius: 10px !important;
   .courseindex-link { color: #475569 !important; font-size: .85rem; }
@@ -127,6 +127,7 @@ body.pagelayout-incourse #page-header .breadcrumb { margin-bottom: 1rem !importa
 body.pagelayout-incourse #page-header .breadcrumb-item,
 body.pagelayout-incourse #page-header .breadcrumb-item a,
 body.pagelayout-incourse #page-header .breadcrumb-item + .breadcrumb-item::before { color: rgba(255, 255, 255, .72) !important; }
+#page-wrapper #page-header .breadcrumb-item:first-child a,
 body.pagelayout-incourse #page-header .breadcrumb-item:first-child a {
   display: inline-flex; align-items: center;
   padding: .25rem .7rem !important;
@@ -134,6 +135,7 @@ body.pagelayout-incourse #page-header .breadcrumb-item:first-child a {
   background: rgba(255, 255, 255, .12) !important;
   color: #fff !important;
   font-weight: 700;
+  * { color: #fff !important; }
 }
 body.pagelayout-incourse #page-header .btn,
 body.pagelayout-incourse #page-header .header-actions-container .btn { border-color: rgba(255, 255, 255, .35) !important; color: #fff !important; background: rgba(255, 255, 255, .08) !important; }
@@ -247,3 +249,21 @@ body.path-mod-page #region-main .modified { margin-top: 2rem; color: #94a3b8; fo
 #page-footer .btn-footer-popover,
 .btn-footer-popover { background-color: var(--m-ink) !important; }
 .count-container { background: #f04438 !important; }
+
+#page-wrapper #page-header .breadcrumb-item:first-child a { color: #fff !important; background: rgba(255, 255, 255, .12) !important; }
+body:not(.pagelayout-incourse):not(.path-course-view) #page-wrapper #page-header .breadcrumb-item:first-child a { color: var(--m-b) !important; background: var(--m-soft) !important; }
+
+// Portada del curso: título más contenido
+body.path-course-view #page-header .page-header-headings h1 {
+  max-width: 32ch !important;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem) !important;
+  line-height: 1.12 !important;
+}
+
+// Tarjetas sin imagen de curso: banda con degradé en vez de nada
+.dashboard-card .card-img[style*="data:image/svg"],
+.dashboard-card .card-img-top[style*="data:image/svg"] {
+  display: block !important;
+  height: 96px !important;
+  background: var(--m-hero) !important;
+}
