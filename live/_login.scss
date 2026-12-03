@@ -9,8 +9,8 @@
 // ============================================================
 
 body#page-login-index {
-  background: #f7f4ee !important;
-  color: #1d1b17;
+  background: #f4f6fb !important;
+  color: #0f172a;
 }
 // Fuera el fondo animado, el ruido y el vidrio de antes
 body#page-login-index::after,
@@ -96,12 +96,12 @@ body#page-login-index .login-container {
   box-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  color: #1d1b17 !important;
+  color: #0f172a !important;
 }
 body#page-login-index .login-container::before {
   content: "Ingresar" !important;
   margin: 0 0 .4rem !important;
-  color: #1d1b17 !important;
+  color: #0f172a !important;
   font-family: "Plus Jakarta Sans", "Inter", sans-serif !important;
   font-size: 1.875rem !important;
   font-weight: 800 !important;
@@ -111,22 +111,22 @@ body#page-login-index .login-container::before {
 body#page-login-index .login-form::before {
   content: "Usá el usuario y la contraseña que te dio Recursos Humanos." !important;
   margin: 0 0 2rem !important;
-  color: #57514a !important;
+  color: #475569 !important;
   font-size: .9375rem !important;
   line-height: 1.5 !important;
 }
 body#page-login-index .login-form label.sr-only,
 body#page-login-index .login-form .sr-only[for] {
-  color: #1d1b17 !important;
+  color: #0f172a !important;
   font-size: .8125rem !important;
   font-weight: 600 !important;
 }
 body#page-login-index .login-container .form-control {
   padding: .7rem .8rem !important;
-  border: 1px solid #cfc6b6 !important;
+  border: 1px solid #c7d0dd !important;
   border-radius: 6px !important;
   background: #fff !important;
-  color: #1d1b17 !important;
+  color: #0f172a !important;
   font-size: .9375rem !important;
   box-shadow: none !important;
 }
@@ -156,7 +156,7 @@ body#page-login-index .login-container,
 body#page-login-index .login-container p,
 body#page-login-index .login-container .text-muted,
 body#page-login-index .login-instructions,
-body#page-login-index .login-form-forgotpassword { color: #57514a !important; }
+body#page-login-index .login-form-forgotpassword { color: #475569 !important; }
 body#page-login-index .login-container a {
   color: #1e3096 !important;
   font-weight: 600 !important;
@@ -166,27 +166,27 @@ body#page-login-index .login-container a {
 body#page-login-index .login-divider,
 body#page-login-index .login-container .divider,
 body#page-login-index .login-container .vr {
-  border-color: #e7e1d6 !important;
-  background-color: #e7e1d6 !important;
+  border-color: #e3e8f0 !important;
+  background-color: #e3e8f0 !important;
 }
 body#page-login-index .login-container h2,
 body#page-login-index .login-container .login-heading {
-  color: #1d1b17 !important;
+  color: #0f172a !important;
   font-size: .9375rem !important;
   font-weight: 600 !important;
 }
 // Invitado y aviso de cookies: botones secundarios simples
 body#page-login-index .login-container .btn-secondary,
 body#page-login-index .login-identityproviders .btn {
-  border: 1px solid #cfc6b6 !important;
+  border: 1px solid #c7d0dd !important;
   border-radius: 6px !important;
   background: transparent !important;
-  color: #1d1b17 !important;
+  color: #0f172a !important;
   font-weight: 600 !important;
 }
 body#page-login-index .login-container .btn-secondary:hover { background: #efe9de !important; }
 body#page-login-index .login-container .dropdown-toggle,
-body#page-login-index .login-container .langmenu a { color: #57514a !important; text-decoration: none; }
+body#page-login-index .login-container .langmenu a { color: #475569 !important; text-decoration: none; }
 
 // Celular / tablet: panel azul como franja arriba
 @media (max-width: 991.98px) {
@@ -214,7 +214,7 @@ body#page-login-index #region-main {
 // «Algunos cursos permiten el acceso de invitados» (h2.login-heading) se leía claro sobre claro
 body#page-login-index .login-container h2.login-heading,
 body#page-login-index .loginform h2.login-heading {
-  color: #57514a !important;
+  color: #475569 !important;
   font-size: .875rem !important;
   font-weight: 500 !important;
 }

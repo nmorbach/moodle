@@ -1,0 +1,249 @@
+// ============================================================
+// 29. MODERNO — capa final del cascarón de Moodle
+// Fondo frío, barra translúcida, índice limpio, encabezados de
+// actividad con degradé, contenido en tarjeta, botones redondeados.
+// Colores por variable: el curso de Vierci One (course-9) usa su paleta.
+// ============================================================
+:root {
+  --m-b: #1e3096;
+  --m-b2: #3b5bdb;
+  --m-ink: #0b1437;
+  --m-soft: #eef1fd;
+  --m-line: #e3e8f0;
+  --m-hero:
+    radial-gradient(70% 120% at 100% 0%, rgba(99, 132, 255, .38) 0%, rgba(99, 132, 255, 0) 60%),
+    linear-gradient(120deg, #0b1437 0%, #16246b 55%, #1e3096 100%);
+  --m-font-head: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+body.course-9 {
+  --m-b: #0D6EFD;
+  --m-b2: #4f8dff;
+  --m-ink: #0A1E3F;
+  --m-soft: #eaf2ff;
+  --m-hero:
+    radial-gradient(55% 130% at 100% 100%, rgba(168, 85, 247, .45) 0%, rgba(168, 85, 247, 0) 60%),
+    radial-gradient(60% 120% at 85% 0%, rgba(13, 110, 253, .55) 0%, rgba(13, 110, 253, 0) 60%),
+    linear-gradient(120deg, #06142e 0%, #0A1E3F 45%, #0b3a8f 100%);
+  --m-font-head: "Montserrat", "Inter", system-ui, sans-serif;
+}
+
+// ---------- Base ----------
+body { background: #f4f6fb !important; }
+::selection { background: var(--m-soft); color: var(--m-ink); }
+#page.drawers .main-inner { background: transparent !important; }
+
+// ---------- Barra superior: blanca translúcida ----------
+nav.navbar.fixed-top,
+nav.navbar.fixed-top.bg-white {
+  background: rgba(255, 255, 255, .86) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--m-line) !important;
+  box-shadow: 0 10px 30px -24px rgba(15, 23, 42, .35) !important;
+}
+.navbar.fixed-top .primary-navigation .navigation .nav-link {
+  margin: 0 .1rem;
+  padding: .45rem .85rem !important;
+  border-radius: 10px !important;
+  color: #475569 !important;
+  font-weight: 600;
+  box-shadow: none !important;
+  &:hover { background: #f1f4f9 !important; color: #0f172a !important; }
+  &.active, &[aria-current="true"] { background: var(--m-soft) !important; color: var(--m-b) !important; box-shadow: none !important; }
+}
+.navbar.fixed-top .userinitials,
+.navbar.fixed-top .avatar.current .userinitials { background: var(--m-b) !important; color: #fff !important; border: 0 !important; }
+.navbar.fixed-top .custom-switch .custom-control-input:checked ~ .custom-control-label::before { background-color: var(--m-b) !important; border-color: var(--m-b) !important; }
+
+// ---------- Índice del curso (cajón izquierdo) ----------
+.drawer.drawer-left,
+#theme_boost-drawers-courseindex {
+  background: #fff !important;
+  border-right: 1px solid var(--m-line) !important;
+  box-shadow: none !important;
+}
+.drawer.drawer-left .drawerheader { border-bottom: 0 !important; }
+.courseindex { padding: .25rem .5rem 1.5rem; }
+.courseindex .courseindex-section { margin: 0 0 .25rem !important; border: 0 !important; }
+.courseindex .courseindex-section-title {
+  padding: .55rem .6rem !important;
+  border-radius: 10px !important;
+  .courseindex-link { color: #0f172a !important; font-weight: 700 !important; font-size: .875rem; }
+  &:hover { background: #f4f6fb !important; }
+}
+.courseindex .courseindex-item:not(.courseindex-section-title) {
+  margin: .1rem 0 .1rem 1.15rem;
+  padding: .45rem .65rem !important;
+  border-radius: 10px !important;
+  .courseindex-link { color: #475569 !important; font-size: .85rem; }
+  &:hover { background: #f4f6fb !important; }
+}
+.courseindex .courseindex-item.pageitem,
+.courseindex .courseindex-section-title.pageitem {
+  background: var(--m-soft) !important;
+  box-shadow: inset 3px 0 0 var(--m-b);
+  .courseindex-link { color: var(--m-b) !important; font-weight: 700 !important; }
+}
+.courseindex .courseindex-item .icons-collapse-expand,
+.courseindex .courseindex-chevron { color: #94a3b8 !important; }
+
+// ---------- Encabezado de actividad: banda con degradé ----------
+body.pagelayout-incourse #page-header {
+  color: #fff !important;
+  padding: 2.25rem 1.25rem 2rem !important;
+  margin-bottom: 0 !important;
+}
+body.pagelayout-incourse #page-header::before {
+  left: calc(50% - 50vw) !important;
+  right: calc(50% - 50vw) !important;
+  background: var(--m-hero) !important;
+}
+body.pagelayout-incourse #page-header::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: -120px !important; bottom: auto !important;
+  left: auto !important; right: -40px !important;
+  width: 340px !important; height: 340px !important;
+  border-radius: 50% !important;
+  border: 46px solid rgba(255, 255, 255, .05) !important;
+  background: transparent !important;
+  pointer-events: none;
+  z-index: -1;
+}
+body.pagelayout-incourse #page-header .page-header-image { display: none !important; }
+body.pagelayout-incourse #page-header .page-header-headings h1,
+body.pagelayout-incourse #page-header h1 {
+  max-width: 30ch;
+  color: #fff !important;
+  font-family: var(--m-font-head) !important;
+  font-size: clamp(1.7rem, 2.6vw, 2.35rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.025em !important;
+}
+body.pagelayout-incourse #page-header .page-header-headings::before { color: #9ec5ff !important; }
+body.pagelayout-incourse #page-header .breadcrumb { margin-bottom: 1rem !important; }
+body.pagelayout-incourse #page-header .breadcrumb-item,
+body.pagelayout-incourse #page-header .breadcrumb-item a,
+body.pagelayout-incourse #page-header .breadcrumb-item + .breadcrumb-item::before { color: rgba(255, 255, 255, .72) !important; }
+body.pagelayout-incourse #page-header .breadcrumb-item:first-child a {
+  display: inline-flex; align-items: center;
+  padding: .25rem .7rem !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .12) !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+body.pagelayout-incourse #page-header .btn,
+body.pagelayout-incourse #page-header .header-actions-container .btn { border-color: rgba(255, 255, 255, .35) !important; color: #fff !important; background: rgba(255, 255, 255, .08) !important; }
+
+// Barra de pestañas bajo el encabezado
+.secondary-navigation .navigation .nav-tabs .nav-link {
+  font-weight: 600;
+  &.active, &[aria-current="true"] { color: var(--m-b) !important; border-bottom-color: var(--m-b) !important; }
+}
+
+// ---------- Lecturas (libro y página): contenido en tarjeta ----------
+body.path-mod-book #region-main > div[role="main"],
+body.path-mod-page #region-main > div[role="main"] {
+  margin-top: 2rem;
+  padding: 2.5rem clamp(1.25rem, 4vw, 3.25rem) 2.25rem !important;
+  border: 1px solid var(--m-line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 30px 60px -44px rgba(15, 23, 42, .35);
+}
+// Navegación del libro: solo abajo (la de arriba duplica botones)
+body.path-mod-book div[role="main"] > .tertiary-navigation:first-child { display: none !important; }
+body.path-mod-book .book_content { padding-top: 0 !important; }
+body.path-mod-book .book_content + .tertiary-navigation {
+  margin-top: 2.5rem;
+  padding: 1.5rem 0 0 !important;
+  border-top: 1px solid var(--m-line);
+}
+// Chip "Ver" (finalización automática al abrir): no aporta en lecturas
+body.path-mod-book .activity-header:not(:has(button, form)),
+body.path-mod-page .activity-header:not(:has(button, form)) { display: none !important; }
+body.path-mod-page .generalbox.box { padding: 0 !important; margin: 0 !important; }
+body.path-mod-page #region-main .modified { margin-top: 2rem; color: #94a3b8; font-size: .8rem; }
+
+// ---------- Curso: módulos como tarjetas ----------
+.course-content li.section.course-section,
+.course-content .section {
+  border: 1px solid var(--m-line) !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  box-shadow: 0 24px 48px -40px rgba(15, 23, 42, .35) !important;
+}
+.course-content .activity-item {
+  border-radius: 14px !important;
+  transition: background .15s ease, box-shadow .15s ease;
+}
+.course-content .activity-item:hover { box-shadow: 0 10px 24px -18px rgba(15, 23, 42, .35); }
+.activityiconcontainer,
+.activity-item .activityiconcontainer { border-radius: 12px !important; }
+
+// ---------- Botones ----------
+.btn { border-radius: 12px !important; font-weight: 600; }
+.btn-primary,
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn-primary:not(:disabled):not(.disabled).active {
+  background: var(--m-b) !important;
+  border-color: var(--m-b) !important;
+  color: #fff !important;
+  box-shadow: 0 12px 22px -14px var(--m-b) !important;
+}
+.btn-primary:hover,
+.btn-primary:focus { background: var(--m-ink) !important; border-color: var(--m-ink) !important; }
+.btn-secondary,
+.btn-outline-secondary,
+.btn-light,
+.btn-default {
+  border: 1px solid #d9e0ea !important;
+  background: #fff !important;
+  color: #1e293b !important;
+  &:hover { border-color: var(--m-b) !important; color: var(--m-b) !important; }
+}
+
+// ---------- Tarjetas de cursos (Mis cursos / portada) ----------
+.dashboard-card,
+.block_myoverview .dashboard-card,
+.block_recentlyaccessedcourses .dashboard-card,
+.block_starredcourses .dashboard-card,
+.dashboard-card-deck .dashboard-card:nth-child(n) {
+  overflow: hidden;
+  border: 1px solid var(--m-line) !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 20px 40px -34px rgba(15, 23, 42, .4) !important;
+  transition: transform .15s ease, box-shadow .15s ease;
+  &:hover { transform: translateY(-2px); box-shadow: 0 26px 48px -30px rgba(15, 23, 42, .45) !important; }
+  .card-img, .card-img-top { margin-top: 0 !important; border-radius: 0 !important; height: 140px !important; }
+  .card-body { padding: 1rem 1.15rem 1.25rem !important; }
+  .coursename, .multiline { color: #0f172a !important; }
+  .progress-bar { background: var(--m-b) !important; }
+}
+.courses .coursebox,
+#page-site-index .courses .coursebox,
+.course_category_tree .courses .coursebox,
+.courses .coursebox:has(.courseimage),
+.courses .coursebox:nth-child(n) {
+  overflow: hidden;
+  padding: 0 0 1.25rem !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 20px 40px -34px rgba(15, 23, 42, .4) !important;
+  &:hover { transform: translateY(-2px) !important; border-color: var(--m-line) !important; }
+  .info, .content, .teachers { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  .info { padding-top: 1rem !important; }
+  .courseimage { margin: 0 !important; border-radius: 0 !important; img { border-radius: 0 !important; } }
+  .coursename a { color: #0f172a !important; }
+}
+
+// ---------- Bloques y detalles ----------
+.block.card, .block { border: 1px solid var(--m-line) !important; border-radius: 18px !important; background: #fff !important; }
+#page-footer .btn-footer-popover,
+.btn-footer-popover { background-color: var(--m-ink) !important; }
+.count-container { background: #f04438 !important; }

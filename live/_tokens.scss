@@ -3,16 +3,16 @@
 // ============================================================
 
 // Neutros
-$canvas:        #f7f4ee;
-$surface:       #fdfbf7;
-$subtle:        #f3efe7;
-$border:        #e7e1d6;
-$border-strong: #d6cec0;
-$text:          #1d1b17;
-$text-2:        #3f3a33; // texto de celdas / cuerpo
-$text-3:        #57514a;
-$muted:         #6f685c;
-$row-hover:     #f3efe7;
+$canvas:        #f4f6fb;
+$surface:       #ffffff;
+$subtle:        #eef1f6;
+$border:        #e3e8f0;
+$border-strong: #cdd5e1;
+$text:          #0f172a;
+$text-2:        #334155; // texto de celdas / cuerpo
+$text-3:        #475569;
+$muted:         #64748b;
+$row-hover:     #f1f4f9;
 
 // Marca: azul del logo de Grupo AJ Vierci (#1e3096)
 $brand-50:   #f3f4fc;
@@ -49,8 +49,8 @@ $shadow-modal: 0 24px 48px -12px rgba(16, 24, 40, .25);
 $ring: 0 0 0 3px rgba(59, 79, 192, .18);
 
 // Editorial
-$ink:        #1d1b17; // botones primarios, subrayados activos
-$ink-hover:  #34302a;
-$sienna:     #b5651d; // segundo acento (reglas de categoría)
+$ink:        #0b1437; // botones primarios, subrayados activos
+$ink-hover:  #16246b;
+$sienna:     #4f6bed; // segundo acento (reglas de categoría)
 // Títulos: Plus Jakarta Sans (antes Source Serif 4; el nombre $serif se mantiene por compatibilidad)
 $serif: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
