@@ -333,3 +333,14 @@ body.course-9 .ajv-x-map > li.is-here > span:first-child { background: linear-gr
 .ajv-x-tf .ajv-l-q > summary::after { content: "Ver respuesta"; }
 .ajv-x-tf .ajv-l-a { align-items: flex-start; line-height: 1.5; }
 .ajv-x-tf .ajv-l-a b { flex: none; }
+
+// Preguntas frecuentes con el mismo formato de tarjeta que los errores
+.ajv-x-faq details { border-radius: 16px; overflow: hidden; transition: box-shadow .18s ease, border-color .18s ease; }
+.ajv-x-faq details:hover { border-color: $ib; }
+.ajv-x-faq details[open] { border-color: $ib; box-shadow: 0 18px 34px -26px $ib; }
+.ajv-x-faq summary { gap: .9rem; padding: .85rem 1.1rem; }
+.ajv-x-faq summary::before { content: "?"; width: 2.6rem; height: 2.6rem; border-radius: 12px; font-size: 1.15rem; }
+.ajv-x-faq summary::after { content: "Ver respuesta"; margin-left: auto; flex: none; padding: .3rem .8rem; border-radius: 999px; background: $il; color: $ib; font-size: .75rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.ajv-x-faq details[open] summary::after { content: "Ocultar"; background: #eef1f6; color: #64748b; }
+.ajv-x-faq details p { margin: 0 1.1rem 1.1rem !important; padding: .85rem 1rem !important; border-radius: 12px; background: #ecfdf3; color: #1e293b; line-height: 1.5; }
+@media (max-width: 720px) { .ajv-x-faq summary::after { display: none; } }
