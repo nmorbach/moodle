@@ -281,3 +281,9 @@ body.path-course-view {
   .course-content ul.topics li.section,
   .course-content .course-section { margin-left: 0 !important; }
 }
+
+// Banners de sección: tope de tamaño para que no dominen la página.
+body.path-course-view .course-content .summarytext img.ajv-x-secimg,
+body.path-course-view .course-content .summarytext .ajv-x-secimg {
+  display: block; width: 100%; max-width: 760px; height: auto;
+}
