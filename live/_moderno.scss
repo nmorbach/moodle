@@ -273,7 +273,7 @@ body.path-course-view #page-header .page-header-headings h1 {
 }
 
 // Página del curso: más ancho para que los banners de sección se vean grandes.
-body.path-course-view {
+body.course-9.path-course-view {
   #topofscroll.main-inner,
   .main-inner { max-width: min(1040px, 100%) !important; }
   .course-content .summarytext,
@@ -283,7 +283,7 @@ body.path-course-view {
 }
 
 // Banners de sección: tope de tamaño para que no dominen la página.
-body.path-course-view .course-content .summarytext img.ajv-x-secimg,
-body.path-course-view .course-content .summarytext .ajv-x-secimg {
-  display: block; width: 100%; max-width: 760px; height: auto;
+body.course-9.path-course-view .course-content .summarytext img.ajv-x-secimg,
+body.course-9.path-course-view .course-content .summarytext .ajv-x-secimg {
+  display: block; width: 100%; max-width: 660px; height: auto; margin-left: auto; margin-right: auto;
 }
