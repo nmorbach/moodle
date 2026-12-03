@@ -99,3 +99,12 @@
   padding: 1.1rem 1.25rem; border-radius: 16px; background: var(--m-soft, #eef1fd); color: #0f172a;
 }
 #page-mod-quiz-view #feedback h3 { font-size: 1.1rem !important; }
+
+// Requisitos y descripción en columna, no lado a lado
+#page-mod-quiz-view .activity-header {
+  display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: .9rem;
+  padding-bottom: 1.25rem; border-bottom: 1px solid var(--m-line, #e3e8f0);
+}
+#page-mod-quiz-view .activity-header > * { width: 100%; max-width: none !important; flex: none !important; }
+#page-mod-quiz-view .activity-header .activity-information { border: 0 !important; padding: 0 !important; }
+#page-mod-quiz-view .activity-header .activity-description { margin: 0 !important; font-size: 1.05rem; color: #334155; }
