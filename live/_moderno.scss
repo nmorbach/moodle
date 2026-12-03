@@ -232,13 +232,17 @@ body.path-mod-page #region-main .modified { margin-top: 2rem; color: #94a3b8; fo
 .courses .coursebox:has(.courseimage),
 .courses .coursebox:nth-child(n) {
   overflow: hidden;
-  padding: 0 0 1.25rem !important;
+  // La portada (imagen o banda generada) es absoluta y mide 150px (ver _vida.scss):
+  // el contenido tiene que arrancar debajo, si no el título queda tapado.
+  padding: 150px 0 1.25rem !important;
   border: 1px solid var(--m-line) !important;
   border-radius: 18px !important;
   background: #fff !important;
   box-shadow: 0 20px 40px -34px rgba(15, 23, 42, .4) !important;
   &:hover { transform: translateY(-2px) !important; border-color: var(--m-line) !important; }
   .info, .content, .teachers { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  // CTA «Ver curso →» (::after en _vida.scss) alineado con el contenido
+  &::after { padding-left: 1.25rem; padding-right: 1.25rem; }
   .info { padding-top: 1rem !important; }
   .courseimage { margin: 0 !important; border-radius: 0 !important; img { border-radius: 0 !important; } }
   .coursename a { color: #0f172a !important; }
