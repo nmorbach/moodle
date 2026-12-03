@@ -298,3 +298,38 @@ body.course-9 .ajv-x-map > li.is-here > span:first-child { background: linear-gr
 .ajv-x-map > li { align-content: start; }
 .ajv-x-legend > li { align-content: start; }
 .ajv-x-posters .ajv-x-poster img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+
+// ── Errores frecuentes interactivos: tarjetas desplegables por tipo ──
+.ajv-x-errs { display: grid; gap: .65rem; }
+.ajv-x-err { --e: #0D6EFD; --e-bg: #eaf2ff; border: 1px solid $il2; border-radius: 16px; background: #fff; overflow: hidden; transition: box-shadow .18s ease, border-color .18s ease; }
+.ajv-x-err--cont { --e: #6C2BD9; --e-bg: #f1eafd; }
+.ajv-x-err--uso  { --e: #0D6EFD; --e-bg: #eaf2ff; }
+.ajv-x-err--oper { --e: #0b8a5f; --e-bg: #e6f7f0; }
+.ajv-x-err:hover { border-color: var(--e); }
+.ajv-x-err[open] { border-color: var(--e); box-shadow: 0 18px 34px -26px var(--e); }
+.ajv-x-err > summary { display: flex; align-items: center; gap: .9rem; padding: .85rem 1.1rem; cursor: pointer; list-style: none; }
+.ajv-x-err > summary::-webkit-details-marker { display: none; }
+.ajv-x-err > summary .ajv-x-ic { display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; border-radius: 12px; background: var(--e-bg); color: var(--e); }
+.ajv-x-err > summary .ajv-x-ic .ajv-ic { width: 1.35rem; height: 1.35rem; }
+.ajv-x-err > summary b { color: #0f172a; font-size: 1rem; line-height: 1.3; }
+.ajv-x-err > summary i { margin-left: auto; flex: none; padding: .3rem .8rem; border-radius: 999px; background: var(--e-bg); color: var(--e); font-size: .75rem; font-style: normal; font-weight: 700; white-space: nowrap; }
+.ajv-x-err > summary i::before { content: "Ver solución"; }
+.ajv-x-err[open] > summary i { background: #eef1f6; color: #64748b; }
+.ajv-x-err[open] > summary i::before { content: "Ocultar"; }
+.ajv-x-err__body { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: 0 1.1rem 1.1rem; }
+.ajv-x-err__row { padding: .85rem 1rem; border-radius: 12px; background: #f6f8fc; }
+.ajv-x-err__row small { display: block; margin-bottom: .25rem; color: #64748b; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.ajv-x-err__row p { margin: 0 !important; color: #1e293b; font-size: .95rem; line-height: 1.5; }
+.ajv-x-err__row--fix { background: #ecfdf3; }
+.ajv-x-err__row--fix small { color: #067647; }
+.ajv-x-err__row--fix small::before { content: "✓ "; }
+.ajv-x-errkey { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0 0 .25rem; padding: 0 !important; list-style: none; }
+.ajv-x-errkey li { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; color: #475569; }
+.ajv-x-errkey li::before { content: ""; width: .7rem; height: .7rem; border-radius: 4px; background: var(--k); }
+@media (max-width: 720px) { .ajv-x-err__body { grid-template-columns: 1fr; } .ajv-x-err > summary i { display: none; } }
+
+// Verdadero o falso (revelar respuesta)
+.ajv-x-tf { display: grid; gap: .6rem; }
+.ajv-x-tf .ajv-l-q > summary::after { content: "Ver respuesta"; }
+.ajv-x-tf .ajv-l-a { align-items: flex-start; line-height: 1.5; }
+.ajv-x-tf .ajv-l-a b { flex: none; }
