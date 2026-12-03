@@ -35,13 +35,13 @@ $icons: (
   .ajv-ic--#{$n} { -webkit-mask: ic($p) center / contain no-repeat; mask: ic($p) center / contain no-repeat; }
 }
 
-$ib: #1e3096; $ib2: #3b4fc0; $il: #eef0fb; $il2: #dfe3f8;
+$ib: var(--x-b, #1e3096); $ib2: var(--x-b2, #3b4fc0); $il: var(--x-l, #eef0fb); $il2: var(--x-l2, #dfe3f8);
 
 // ── Encabezado de lección: banda azul con ícono grande ───────────────
 .ajv-x-head {
   display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center;
   padding: 1.6rem 1.8rem !important; border-radius: 20px;
-  background: linear-gradient(135deg, $ib 0%, #17257a 100%); color: #fff;
+  background: var(--x-head-bg, linear-gradient(135deg, #1e3096 0%, #17257a 100%)); color: #fff;
   position: relative; overflow: hidden;
 }
 .ajv-x-head::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; border: 28px solid rgba(255,255,255,.06); }
@@ -128,3 +128,38 @@ $ib: #1e3096; $ib2: #3b4fc0; $il: #eef0fb; $il2: #dfe3f8;
 .ajv-x-steps .ajv-l-state { align-self: flex-start; }
 // Imagen de sección en la portada del curso
 .ajv-x-secimg { display: block; width: 100%; height: auto; border-radius: 16px; margin: 0 0 1rem; }
+
+
+// =====================================================================
+// Tema Vierci One — solo en el curso de Activos Fijos (curso 9)
+// Paleta: azul V-One #0D6EFD · azul profundo #0A1E3F · blanco · gris #F2F4F7
+// Acento Dyna (violeta) solo en detalles. Títulos en Montserrat.
+// =====================================================================
+body.course-9 {
+  --x-b: #0D6EFD; --x-b2: #3d8bfd; --x-l: #eaf2ff; --x-l2: #d3e3ff;
+  --x-head-bg: radial-gradient(120% 140% at 100% 100%, rgba(168,85,247,.45) 0%, rgba(168,85,247,0) 45%), linear-gradient(135deg, #0A1E3F 0%, #0b2a66 60%, #0D6EFD 100%);
+}
+body.course-9 .ajv-l { --l-blue: #0D6EFD; --l-ink: #0A1E3F; --l-line: #e3e9f3; --l-paper: #ffffff; --l-muted: #5b6b85; --l-text: #33415c; }
+body.course-9 .ajv-l h2, body.course-9 .ajv-l h3, body.course-9 .ajv-l h4,
+body.course-9 .ajv-x-head strong, body.course-9 .ajv-x-steps > li > b, body.course-9 .ajv-x-panel b,
+body.course-9 #page-header h1, body.course-9 .sectionname, body.course-9 .page-header-headings h1 {
+  font-family: "Montserrat", "Plus Jakarta Sans", system-ui, sans-serif !important; letter-spacing: -.01em;
+}
+body.course-9 .ajv-l-eyebrow { color: #0D6EFD !important; }
+body.course-9 .ajv-l-route { background: #0A1E3F; }
+body.course-9 .ajv-l-route > span:first-child { color: #8fb8ff; }
+body.course-9 .ajv-l-box--consejo { --bx: #0D6EFD; --bx-bg: #eaf2ff; --bx-ink: #0A1E3F; }
+body.course-9 .ajv-l-dtable th, body.course-9 .ajv-l-table th { background: #0A1E3F !important; color: #fff !important; }
+body.course-9 .ajv-l-finish .btn, body.course-9 .path-mod-book .book_content + .tertiary-navigation .navitem.ml-auto .btn { background: #0D6EFD !important; }
+body.course-9.path-mod-book .book_content + .tertiary-navigation .navitem.ml-auto .btn { background: #0D6EFD !important; }
+body.course-9 .ajv-x-steps > li.is-final { background: linear-gradient(135deg, #0A1E3F, #0D6EFD); }
+body.course-9 .ajv-x-map > li.is-here > span:first-child { background: linear-gradient(135deg, #0D6EFD, #6C2BD9); border-color: transparent; }
+// Mascota en las lecciones
+.ajv-x-mascot { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: end; padding: 1.25rem 1.5rem 0 !important; border-radius: 20px; background: linear-gradient(180deg, #ffffff 0%, var(--x-l, #eef0fb) 100%); border: 1px solid var(--x-l2, #dfe3f8); overflow: hidden; }
+.ajv-x-mascot img { display: block; width: 7.5rem; height: auto; }
+.ajv-x-mascot div { padding-bottom: 1.25rem; }
+.ajv-x-mascot b { display: block; color: var(--x-b, #1e3096); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.ajv-x-mascot p { margin: .35rem 0 0 !important; color: #0A1E3F; font-size: 1.05rem; line-height: 1.45; }
+.ajv-x-mascot--dyna { background: linear-gradient(180deg, #ffffff 0%, #f3ecff 100%); border-color: #e4d4ff; }
+.ajv-x-mascot--dyna b { color: #6C2BD9; }
+.ajv-x-head__ic img { width: 3.4rem; height: auto; }
