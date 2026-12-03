@@ -100,18 +100,12 @@ $ib: var(--x-b, #1e3096); $ib2: var(--x-b2, #3b4fc0); $il: var(--x-l, #eef0fb); 
 .ajv-x-steps .ajv-x-ic .ajv-ic { width: 1.5rem; height: 1.5rem; }
 .ajv-x-steps > li > b { color: #0f172a; font-size: 1.05rem; line-height: 1.25; }
 .ajv-x-steps > li > span:not(.ajv-x-ic) { color: #475569; font-size: .9rem; line-height: 1.4; }
-.ajv-x-steps > li.is-final { background: $ib; border-color: $ib; }
-.ajv-x-steps > li.is-final::before { color: rgba(255,255,255,.18); }
-.ajv-x-steps > li.is-final .ajv-x-ic { background: rgba(255,255,255,.14); color: #fff; }
-.ajv-x-steps > li.is-final > b, .ajv-x-steps > li.is-final > span:not(.ajv-x-ic) { color: #fff; }
 .ajv-x-steps details { margin-top: auto; }
 .ajv-x-steps details summary { cursor: pointer; list-style: none; color: $ib; font-size: .82rem; font-weight: 700; }
 .ajv-x-steps details summary::-webkit-details-marker { display: none; }
 .ajv-x-steps details summary::after { content: " ▾"; }
 .ajv-x-steps details[open] summary::after { content: " ▴"; }
 .ajv-x-steps details p { margin: .45rem 0 0 !important; color: #334155; font-size: .88rem; line-height: 1.45; }
-.ajv-x-steps > li.is-final details summary { color: #c9cff2; }
-.ajv-x-steps > li.is-final details p { color: #fff; }
 @media (max-width: 900px) { .ajv-x-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .ajv-x-steps { grid-template-columns: 1fr; } .ajv-x-map { grid-template-columns: repeat(2, 1fr); row-gap: 1.25rem; } .ajv-x-map > li::before { display: none; } }
 
@@ -172,7 +166,6 @@ body.course-9 .ajv-l-box--consejo { --bx: #0D6EFD; --bx-bg: #eaf2ff; --bx-ink: #
 body.course-9 .ajv-l-dtable th, body.course-9 .ajv-l-table th { background: #0A1E3F !important; color: #fff !important; }
 body.course-9 .ajv-l-finish .btn, body.course-9 .path-mod-book .book_content + .tertiary-navigation .navitem.ml-auto .btn { background: #0D6EFD !important; }
 body.course-9.path-mod-book .book_content + .tertiary-navigation .navitem.ml-auto .btn { background: #0D6EFD !important; }
-body.course-9 .ajv-x-steps > li.is-final { background: linear-gradient(135deg, #0A1E3F, #0D6EFD); }
 body.course-9 .ajv-x-map > li.is-here > span:first-child { background: linear-gradient(135deg, #0D6EFD, #6C2BD9); border-color: transparent; }
 // Mascota en las lecciones
 .ajv-x-mascot { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: end; padding: 1.25rem 1.5rem 0 !important; border-radius: 20px; background: linear-gradient(180deg, #ffffff 0%, var(--x-l, #eef0fb) 100%); border: 1px solid var(--x-l2, #dfe3f8); overflow: hidden; }
