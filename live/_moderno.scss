@@ -271,3 +271,13 @@ body.path-course-view #page-header .page-header-headings h1 {
   height: 96px !important;
   background: var(--m-hero) !important;
 }
+
+// Página del curso: más ancho para que los banners de sección se vean grandes.
+body.path-course-view {
+  #topofscroll.main-inner,
+  .main-inner { max-width: min(1240px, 100%) !important; }
+  .course-content .summarytext,
+  .course-content .course-description-item { max-width: none !important; }
+  .course-content ul.topics li.section,
+  .course-content .course-section { margin-left: 0 !important; }
+}
