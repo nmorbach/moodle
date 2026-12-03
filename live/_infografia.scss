@@ -118,3 +118,13 @@ $ib: #1e3096; $ib2: #3b4fc0; $il: #eef0fb; $il2: #dfe3f8;
 @media (max-width: 720px) { .ajv-x-gallery { grid-template-columns: 1fr; } }
 .ajv-x-label { margin: 0 !important; color: $ib; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .ajv-l > .ajv-x-label + * { margin-top: .9rem !important; }
+
+// Tarjetas sin numeración (conceptos, estados, opciones)
+.ajv-x-steps--plain > li::before { content: none !important; }
+.ajv-x-steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ajv-x-steps--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .ajv-x-steps--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ajv-x-steps--3, .ajv-x-steps--2 { grid-template-columns: 1fr; } }
+.ajv-x-steps .ajv-l-state { align-self: flex-start; }
+// Imagen de sección en la portada del curso
+.ajv-x-secimg { display: block; width: 100%; height: auto; border-radius: 16px; margin: 0 0 1rem; }
