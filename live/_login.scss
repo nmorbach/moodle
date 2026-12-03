@@ -234,3 +234,15 @@ body#page-login-index .loginform h2.login-heading {
   padding-top: 0 !important;
 }
 #page-login-signup #fitem_id_passwordpolicyinfo .col-md-3 { display: none !important; }
+
+// Registro: la cédula es de los primeros datos (2.º, después del usuario)
+#page-login-signup form.mform > #fitem_id_username { order: -4; }
+#page-login-signup form.mform > fieldset#id_category_1 { order: -3; margin: 0 0 1rem !important; padding: 0 !important; border: 0 !important; background: none !important; }
+#page-login-signup form.mform > #fitem_id_password { order: -2; }
+#page-login-signup form.mform > #fitem_id_passwordpolicyinfo { order: -1; }
+#page-login-signup fieldset#id_category_1 > legend,
+#page-login-signup fieldset#id_category_1 .collapsible-actions,
+#page-login-signup fieldset#id_category_1 .ftoggler { display: none !important; }
+#page-login-signup fieldset#id_category_1 .fcontainer,
+#page-login-signup fieldset#id_category_1.collapsed .fcontainer,
+#page-login-signup #id_category_1container { display: block !important; padding: 0 !important; margin: 0 !important; }
