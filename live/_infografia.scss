@@ -292,3 +292,9 @@ body.course-9 .ajv-x-map > li.is-here > span:first-child { background: linear-gr
 
 // Botón final de la lección
 .ajv-x .ajv-l-finish .btn { background: $ib !important; }
+
+// Ajustes tras revisión
+.ajv-x-head p strong { display: inline !important; margin: 0 !important; font-size: inherit !important; color: #fff !important; }
+.ajv-x-map > li { align-content: start; }
+.ajv-x-legend > li { align-content: start; }
+.ajv-x-posters .ajv-x-poster img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
