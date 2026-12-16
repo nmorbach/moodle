@@ -260,3 +260,14 @@
   .que .rightanswer { background: #f0fdf4 !important; border-color: #bbf7d0 !important; color: #14532d !important; font-weight: 600; }
   .que.incorrect .rightanswer, .que.partiallycorrect .rightanswer { background: #f0fdf4 !important; }
 }
+
+// Curso 9: en la revisión no se muestran la retroalimentación ni "La respuesta correcta es…"
+body.course-9#page-mod-quiz-review .que .outcome,
+body.course-9#page-mod-quiz-review .que .rightanswer,
+body.course-9#page-mod-quiz-review .que .specificfeedback,
+body.course-9#page-mod-quiz-review .que .generalfeedback { display: none !important; }
+// Correcta en verde también cuando la opción está tildada (refuerzo por selector de página)
+body#page-mod-quiz-review .que .answer > div.correct { border-color: #16a34a !important; background: #f0fdf4 !important; box-shadow: none !important; }
+body#page-mod-quiz-review .que .answer > div.correct .answernumber { background: #16a34a !important; color: #fff !important; }
+body#page-mod-quiz-review .que .answer > div.incorrect { border-color: #dc2626 !important; background: #fef2f2 !important; box-shadow: none !important; }
+body#page-mod-quiz-review .que .answer > div.incorrect .answernumber { background: #dc2626 !important; color: #fff !important; }
