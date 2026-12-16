@@ -243,3 +243,20 @@
 }
 
 #page-mod-quiz-attempt .que .ablock, #page-mod-quiz-review .que .ablock { overflow: visible !important; padding: 4px; margin: -4px; }
+
+// ── Revisión: correcta / incorrecta ganan al estilo de "seleccionada" ──
+#page-mod-quiz-review, #page-mod-quiz-attempt, #page-question-bank-previewquestion-preview, body.path-mod-quiz {
+  .que .answer > div.correct, .que .answer > div.correct:has(input:checked) {
+    border-color: #16a34a !important; background: #f0fdf4 !important; box-shadow: none !important;
+    .answernumber { background: #16a34a !important; color: #fff !important; }
+  }
+  .que .answer > div.incorrect, .que .answer > div.incorrect:has(input:checked) {
+    border-color: #dc2626 !important; background: #fef2f2 !important; box-shadow: none !important;
+    .answernumber { background: #dc2626 !important; color: #fff !important; }
+  }
+  // Retroalimentación sin color de advertencia
+  .que .outcome, .que .feedback, .que .generalfeedback, .que .specificfeedback, .que .rightanswer { color: #1e293b !important; }
+  .que .generalfeedback { background: #f8fafc !important; }
+  .que .rightanswer { background: #f0fdf4 !important; border-color: #bbf7d0 !important; color: #14532d !important; font-weight: 600; }
+  .que.incorrect .rightanswer, .que.partiallycorrect .rightanswer { background: #f0fdf4 !important; }
+}
