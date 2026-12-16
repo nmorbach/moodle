@@ -1,0 +1,188 @@
+// =====================================================================
+// 30. MANUAL — curso 9 (Activos Fijos · Vierci One)
+// Lectura de manual: columna tranquila, títulos reales, pasos en lista,
+// menos tarjetas, sin etiquetas en mayúsculas ni degradés por bloque.
+// Solo body.course-9; va al final para ganar a las capas anteriores.
+// =====================================================================
+body.course-9 {
+  --mn-ink: #0A1E3F;
+  --mn-text: #2b3648;
+  --mn-muted: #5b6577;
+  --mn-line: #e4e8ef;
+  --mn-soft: #f5f7fa;
+  --mn-accent: #0D6EFD;
+  // Encabezado de página plano (sin brillos)
+  --m-hero: #0A1E3F;
+  --x-head-bg: transparent;
+
+  // ── Texto base ─────────────────────────────────────────────────────
+  .ajv-l, .ajv-x { color: var(--mn-text); font-size: 1rem; line-height: 1.65; }
+  .ajv-l p, .ajv-x p { max-width: 68ch; }
+  .ajv-l h2, .ajv-l h3, .ajv-l h4 { font-weight: 700 !important; letter-spacing: -.005em; }
+
+  // ── Encabezado de lección: título y bajada, sin banda ni mascota ──
+  .ajv-x-head {
+    display: block; padding: 0 0 1.25rem !important; border-radius: 0;
+    background: none !important; color: var(--mn-ink); border-bottom: 1px solid var(--mn-line);
+    &::after { content: none; }
+    .ajv-x-head__ic { display: none !important; }
+    small { color: var(--mn-muted); font-size: .875rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+    strong { margin-top: .35rem; color: var(--mn-ink); font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+    p { margin-top: .6rem !important; color: var(--mn-muted) !important; font-size: 1.0625rem; line-height: 1.55; }
+    p strong { color: var(--mn-ink) !important; font-weight: 600; }
+  }
+
+  // ── Recorrido del módulo: índice compacto en texto ─────────────────
+  .ajv-x-map {
+    display: flex; flex-wrap: wrap; gap: .25rem 0; padding: 0 !important;
+    font-size: .875rem; border-bottom: 1px solid var(--mn-line);
+    > li {
+      display: flex; gap: .35rem; align-items: baseline; padding: .55rem .9rem .65rem 0 !important;
+      margin-right: .9rem; text-align: left; color: var(--mn-muted); border-bottom: 2px solid transparent; margin-bottom: -1px;
+      &::before { content: none !important; }
+      > span:first-child { display: none !important; }
+      > b { margin: 0; color: var(--mn-muted); font-size: .875rem; font-weight: 600; }
+      > span:last-child { color: var(--mn-muted); font-size: .875rem; }
+      &.is-here { border-bottom-color: var(--mn-accent); }
+      &.is-here > b, &.is-here > span:last-child { color: var(--mn-ink); font-weight: 700; }
+    }
+  }
+  .ajv-l > .ajv-x-map + * { margin-top: 2rem !important; }
+
+  // ── Subtítulos de sección (antes etiquetas en mayúsculas) ──────────
+  .ajv-x-label {
+    color: var(--mn-ink); font-family: "Montserrat", "Inter", system-ui, sans-serif;
+    font-size: 1.25rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; line-height: 1.3;
+  }
+  .ajv-l > .ajv-x-label { margin-top: 2.75rem !important; }
+  .ajv-l > .ajv-x-label + * { margin-top: .9rem !important; }
+  .ajv-x-sub {
+    font-size: 1.25rem; font-weight: 700;
+    .ajv-x-ic { display: none; }
+  }
+
+  // ── Pasos: lista numerada, sin tarjetas ────────────────────────────
+  .ajv-x-steps {
+    display: block; counter-reset: xs; border-top: 1px solid var(--mn-line);
+    > li {
+      display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: .75rem; row-gap: .15rem;
+      align-items: baseline; padding: 1rem 0 !important; border: 0; border-bottom: 1px solid var(--mn-line);
+      border-radius: 0; background: none; box-shadow: none !important; transform: none !important;
+      &::before {
+        content: counter(xs); position: static; grid-row: 1 / span 6; align-self: start;
+        display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%;
+        background: var(--mn-soft); border: 1px solid var(--mn-line); color: var(--mn-ink);
+        font-size: .85rem; font-weight: 700; line-height: 1;
+      }
+      > * { grid-column: 2; }
+      > b { color: var(--mn-ink); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+      > span:not(.ajv-x-ic) { color: var(--mn-text); font-size: 1rem; line-height: 1.6; }
+    }
+    .ajv-x-ic { display: none !important; }
+    details { margin-top: .15rem; }
+    details summary { display: none; }
+    details > p, details > ul { display: block; margin: 0 !important; color: var(--mn-text); font-size: 1rem; line-height: 1.6; }
+    // El contenido de un <details> cerrado queda visible (Chrome/Edge actuales)
+    details::details-content { content-visibility: visible; display: contents; }
+    > li > .ajv-x-why {
+      margin-top: .35rem; padding: 0; border-radius: 0; background: none;
+      color: var(--mn-muted); font-size: .95rem; line-height: 1.55;
+      &::before { content: "Por qué importa: "; color: var(--mn-ink); font-weight: 600; }
+    }
+    .ajv-x-state, .ajv-l-state { justify-self: start; margin-top: .3rem; }
+  }
+  // Conceptos / opciones (sin número): lista de definiciones
+  .ajv-x-steps--plain > li { grid-template-columns: minmax(0, 1fr); padding-top: 1rem !important;
+    &::before { content: none !important; }
+    > * { grid-column: 1; }
+  }
+
+  // ── Avisos: borde lateral, sin cuadrado de ícono ───────────────────
+  .ajv-x-panel {
+    display: block; padding: 1rem 1.25rem !important; border: 0; border-left: 3px solid var(--mn-accent);
+    border-radius: 0 8px 8px 0; background: var(--mn-soft) !important;
+    > .ajv-x-ic { display: none !important; }
+    b { font-size: 1rem; color: var(--mn-ink); }
+    p { margin-top: .3rem !important; color: var(--mn-text); }
+  }
+  .ajv-x-panel--warn { border-left-color: #c0392b; background: #fdf6f5 !important; }
+  .ajv-x-panel--pending { border-left-color: #c77700; background: #fffaf0 !important; }
+  .ajv-x-panel--note { border-left-color: #8a94a6; }
+  .ajv-x-panels { gap: .75rem; }
+  // Chips → lista en columnas
+  .ajv-x-chips {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .2rem 1.5rem; margin-top: .6rem !important;
+    > li { padding: 0 0 0 1rem; border-radius: 0; background: none !important; color: var(--mn-text) !important;
+      font-size: .95rem; font-weight: 500; position: relative;
+      &::before { content: ""; position: absolute; left: 0; top: .62em; width: .35rem; height: .35rem; border-radius: 50%; background: currentColor; opacity: .55; }
+    }
+  }
+
+  // ── Mascota: nota breve, figura chica ──────────────────────────────
+  .ajv-x-mascot {
+    grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; align-items: center;
+    padding: .9rem 1.25rem !important; border-radius: 8px; background: var(--mn-soft) !important; border: 1px solid var(--mn-line);
+    img { width: 4.5rem; }
+    div { padding: 0; }
+    b { color: var(--mn-ink); font-size: .9rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+    p { margin-top: .2rem !important; color: var(--mn-text); font-size: 1rem; line-height: 1.55; }
+  }
+  .ajv-x-mascot--dyna b { color: var(--mn-ink); }
+
+  // ── Ruta en D365: línea discreta ───────────────────────────────────
+  .ajv-l-route {
+    background: var(--mn-soft) !important; color: var(--mn-ink) !important; border: 1px solid var(--mn-line);
+    border-radius: 8px; box-shadow: none !important;
+    > span:first-child { background: none !important; color: var(--mn-muted) !important; padding: 0 !important;
+      font-size: .8rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+    > span:first-child::after { content: ":"; }
+    b, strong, span { color: var(--mn-ink); }
+  }
+
+  // ── Capturas: una por fila, a tamaño legible ───────────────────────
+  .ajv-x-gallery {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem;
+    .ajv-l-fig a { aspect-ratio: auto; }
+    .ajv-l-fig img { height: auto; object-fit: contain; }
+    .ajv-l-fig .ajv-l-figcap { font-size: .9rem; }
+  }
+  .ajv-l-fig { box-shadow: none !important; }
+  .ajv-l-fig img { border: 1px solid var(--mn-line); border-radius: 6px; }
+  .ajv-l-figcap { color: var(--mn-muted); font-size: .9rem; }
+
+  // ── Afiche, descargas y tablas: sin sombras ni degradés ────────────
+  .ajv-x-poster { border-radius: 8px; border-color: var(--mn-line); box-shadow: none; }
+  .ajv-x-poster::after { border-radius: 6px; background: rgba(10, 30, 63, .75); }
+  .ajv-x-download { background: var(--mn-ink) !important; border-radius: 8px;
+    .ajv-x-ic { display: none; }
+    i { border-radius: 6px; }
+  }
+  .ajv-x-table { border-radius: 8px; border-color: var(--mn-line);
+    th { background: var(--mn-soft) !important; color: var(--mn-ink) !important; border-bottom: 1px solid var(--mn-line) !important; }
+    tbody tr:nth-child(even) td { background: #fff !important; }
+  }
+
+  // ── Leyenda de señales: lista simple ───────────────────────────────
+  .ajv-x-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem;
+    > li { padding: .75rem 0 !important; border: 0; border-bottom: 1px solid var(--mn-line); border-radius: 0; background: none; font-size: .95rem; }
+  }
+
+  // ── Errores y preguntas frecuentes: filas, sin "pills" ─────────────
+  .ajv-x-err, .ajv-x-faq details {
+    border-radius: 8px; border-color: var(--mn-line);
+    &:hover { border-color: #c5cdd9; }
+    &[open] { box-shadow: none; border-color: #c5cdd9; }
+  }
+  .ajv-x-err > summary .ajv-x-ic { display: none; }
+  .ajv-x-err > summary i, .ajv-x-faq summary::after {
+    padding: 0; background: none !important; color: var(--mn-accent) !important; font-size: .85rem; font-weight: 600; border-radius: 0;
+  }
+  .ajv-x-err[open] > summary i, .ajv-x-faq details[open] summary::after { color: var(--mn-muted) !important; }
+  .ajv-x-faq summary::before { display: none; }
+  .ajv-x-err__row { border-radius: 6px; }
+  .ajv-x-err__row small { font-size: .8rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .ajv-x-faq details p { border-radius: 6px; }
+
+  // Botón final: rectángulo sobrio
+  .ajv-l-finish .btn { border-radius: 8px !important; box-shadow: none !important; }
+}
