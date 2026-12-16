@@ -186,3 +186,11 @@ body.course-9 {
   // Botón final: rectángulo sobrio
   .ajv-l-finish .btn { border-radius: 8px !important; box-shadow: none !important; }
 }
+
+// ── Encabezado de actividad: sin anillo decorativo ni etiqueta ───────
+body.course-9.pagelayout-incourse #page-header::after { content: none !important; display: none !important; }
+body.course-9.pagelayout-incourse #page-header .page-header-headings::before { content: none !important; display: none !important; }
+body.course-9.pagelayout-incourse #page-header h1 { font-weight: 700 !important; letter-spacing: -.015em !important; }
+
+// Pasos con detalle: se muestra solo la instrucción completa
+body.course-9 .ajv-x-steps > li:has(> details) > span:not(.ajv-x-ic) { display: none; }
