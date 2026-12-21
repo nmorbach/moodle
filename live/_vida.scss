@@ -372,3 +372,22 @@ body#page-site-index .courses .coursebox .courseimage img {
   max-width: none !important;
   object-fit: cover !important;
 }
+
+// Cursos de Industrias: logo de la empresa en vez del ícono de la portada generada
+@each $id in 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 {
+  .courses .coursebox[data-courseid="#{$id}"]:not(:has(.courseimage))::before {
+    background-position: -999px -999px, 0 0, 0 0, 0 0, 0 0, 0 0 !important;
+  }
+  .courses .coursebox[data-courseid="#{$id}"]:not(:has(.courseimage)) > .info::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: 16%;
+    right: 16%;
+    height: 92px;
+    background: url("https://nmorbach.github.io/moodle/logos/card-#{$id}.png") center / contain no-repeat;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .25));
+    pointer-events: none;
+    z-index: 1;
+  }
+}
