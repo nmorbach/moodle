@@ -381,10 +381,10 @@ body#page-site-index .courses .coursebox .courseimage img {
   .courses .coursebox[data-courseid="#{$id}"]:not(:has(.courseimage)) > .info::before {
     content: "";
     position: absolute;
-    top: 28px;
-    left: 16%;
-    right: 16%;
-    height: 92px;
+    top: 33px;
+    left: 19%;
+    right: 19%;
+    height: 82px;
     background: url("https://nmorbach.github.io/moodle/logos/card-#{$id}.png") center / contain no-repeat;
     filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .25));
     pointer-events: none;
