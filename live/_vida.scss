@@ -391,3 +391,17 @@ body#page-site-index .courses .coursebox .courseimage img {
     z-index: 1;
   }
 }
+
+// Fondos propios: Modiser (negro → vino) y A.J. Boston (negro con rosado matizado)
+body .courses .coursebox[data-courseid="21"]:not(:has(.courseimage))::before {
+  background:
+    radial-gradient(18rem 10rem at 100% 100%, rgba(150, 30, 60, .45), transparent 70%),
+    radial-gradient(14rem 9rem at 0% 0%, rgba(255, 255, 255, .05), transparent 70%),
+    linear-gradient(135deg, #0a0a0c 0%, #1b0c12 45%, #4a1222 80%, #6b1a30 100%) !important;
+}
+body .courses .coursebox[data-courseid="13"]:not(:has(.courseimage))::before {
+  background:
+    radial-gradient(18rem 10rem at 100% 100%, rgba(214, 150, 170, .28), transparent 70%),
+    radial-gradient(14rem 9rem at 0% 0%, rgba(255, 255, 255, .05), transparent 70%),
+    linear-gradient(135deg, #0b0b0d 0%, #18151a 50%, #3a2a33 82%, #5c4450 100%) !important;
+}
