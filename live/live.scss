@@ -470,7 +470,9 @@ body.path-course-view #page-header .page-header-headings h1 {
   }
   .courseimage { margin: -1.25rem -1.25rem 1.1rem !important; }
   .courseimage img {
-    height: 112px !important;
+    height: 150px !important;
+    width: 100% !important;
+    object-fit: cover !important;
     border-radius: $r-card $r-card 0 0 !important;
   }
 }
