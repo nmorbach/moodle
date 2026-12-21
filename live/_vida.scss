@@ -456,3 +456,10 @@ body .courses .coursebox[data-courseid="13"]:not(:has(.courseimage))::before {
 .course-content .activity .description .no-overflow:not(:has(.ajv-l)) { font-size: 14px !important; line-height: 1.55 !important; }
 .course-content .activity .availabilityinfo,
 .course-content .activity .availabilityinfo li { font-size: 12.5px !important; line-height: 1.5 !important; }
+
+// Sin "cejas": ni sobre títulos de página, ni sobre secciones, ni subtítulos genéricos de actividad
+body.pagelayout-incourse #page-header .page-header-headings::before,
+body.path-course-view .course-content li.section .course-section-header .sectionname::before,
+body.path-course-view li.activity .activitytitle .media-body::after,
+.ajv-l .ajv-l-eyebrow,
+.ajv-hero__eyebrow { content: none !important; display: none !important; }
