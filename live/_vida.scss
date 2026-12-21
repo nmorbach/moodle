@@ -433,14 +433,14 @@ body .courses .coursebox[data-courseid="13"]:not(:has(.courseimage))::before {
   line-height: 1.45 !important;
 }
 .course-content .activity .availabilityinfo .description-inner {
-  display: flex !important;
-  gap: 8px;
-  align-items: flex-start;
-  padding: 0 !important;
+  display: block !important;
+  position: relative;
+  padding: 0 0 0 22px !important;
 }
-.course-content .activity .availabilityinfo .description-inner > .icon { margin: 2px 0 0 !important; flex: 0 0 auto; }
-.course-content .activity .availabilityinfo ul { margin: 0 !important; padding-left: 1rem !important; }
-.course-content .activity .availabilityinfo > .description-inner > ul,
-.course-content .activity .availabilityinfo > .description-inner > div > ul { padding-left: 0 !important; list-style: none; }
+.course-content .activity .availabilityinfo .description-inner > .icon {
+  position: absolute; left: 0; top: 2px; margin: 0 !important;
+}
+.course-content .activity .availabilityinfo ul { margin: 2px 0 0 !important; padding-left: 1rem !important; }
+.course-content .activity .availabilityinfo .description-inner > ul { padding-left: 0 !important; list-style: none !important; }
 .course-content .activity .availabilityinfo a.showmore,
 .course-content .activity .availabilityinfo .showmore { display: inline-block; margin-top: 4px; }
