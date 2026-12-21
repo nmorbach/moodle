@@ -360,3 +360,15 @@ h1, h2, h3, h4, .h1, .h2,
 // Bajada «Cursos, materiales y evaluaciones…» fuera (pedido de RRHH)
 .ajv-hero__text { display: none !important; }
 .ajv-hero__title { margin-bottom: 1.75rem !important; }
+
+// Portada con imagen: que la imagen llene los 150px (sin franja oscura debajo)
+body .courses .coursebox .courseimage,
+body#page-site-index .courses .coursebox .courseimage { background: #1e2952 !important; }
+body .courses .coursebox .courseimage img,
+body#page-site-index .courses .coursebox .courseimage img {
+  display: block !important;
+  width: 100% !important;
+  height: 150px !important;
+  max-width: none !important;
+  object-fit: cover !important;
+}
