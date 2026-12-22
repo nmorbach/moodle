@@ -449,3 +449,42 @@
 .path-mod-book .book_content > h3:has(+ .no-overflow .ajv-r) { display: none !important; }
 // El botón «Finalizar» propio reemplaza a la navegación de abajo solo en el último capítulo
 .path-mod-book .book_content:has(.ajv-r-end) + .tertiary-navigation { display: none !important; }
+
+// ---------- Chips (listas cortas de nombres) ----------
+.ajv-r-chips { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.ajv-r-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem .95rem;
+  border: 1px solid #f1d3ca;
+  border-radius: 999px;
+  background: var(--r-no-bg);
+  color: #7a2714;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.ajv-r-chips li::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--r-no); }
+
+// ---------- Ritmo vertical (separaciones consistentes) ----------
+.ajv-r > h3 + .ajv-r-deck { margin-top: .55rem; }
+.ajv-r > .ajv-r-deck + * { margin-top: 1.75rem; }
+.ajv-r > h4 + p, .ajv-r > h4 + .ajv-r-list { margin-top: .5rem; }
+.ajv-r > .ajv-r-open + * { margin-top: 2.25rem; }
+.ajv-r > * + .ajv-r-end { margin-top: 2.5rem; }
+.ajv-r > * + .ajv-r-channel { margin-top: 2.5rem; }
+.ajv-r-steps span:empty { display: none; }
+.ajv-r-steps--row strong { margin-bottom: .25rem; }
+.ajv-r-note p { margin: 0 !important; }
+.ajv-r-say p { margin: 0 !important; }
+.ajv-r-acc .ajv-r-body > h4 { margin-top: 1.5rem !important; }
+.ajv-r-acc .ajv-r-body > h4:first-child { margin-top: 0 !important; }
+.ajv-r-acc .ajv-r-body > h4 + * { margin-top: .4rem !important; }
+.ajv-r-defs > div:last-child { border-bottom: 1px solid var(--r-line); }
+.ajv-r-two li:first-child { padding-top: 0; }
+.ajv-r-two li:first-child::before { top: .28rem; }
+@media (max-width: 640px) {
+  .ajv-r-defs > div { grid-template-columns: 1fr; gap: .2rem; }
+  .ajv-r-open { padding: 2rem 1.5rem 1.75rem; }
+  .ajv-r-say { padding: 1.2rem 1.2rem 1.1rem 3rem; }
+}
