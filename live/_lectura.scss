@@ -530,3 +530,6 @@
 }
 .ajv-r-two > div + div li::before { content: "\2715" !important; color: var(--r-no); }
 .ajv-r-two li:first-child::before { top: 0 !important; }
+// Sin línea doble entre el final del capítulo y el botón «Siguiente»
+body.path-mod-book .book_content:has(.ajv-r) + .tertiary-navigation { border-top: 0 !important; padding-top: 0 !important; margin-top: 0 !important; }
+.ajv-r.ajv-r > .ajv-r-pull, .ajv-r.ajv-r > .ajv-r-pull + * { margin-top: 2rem; }
