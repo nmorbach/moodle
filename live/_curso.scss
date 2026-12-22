@@ -262,7 +262,8 @@ body.pagelayout-incourse.path-mod-book #page-header .page-header-headings h1 {
 }
 body.pagelayout-incourse.path-mod-page #page-header .page-header-headings::before,
 body.pagelayout-incourse.path-mod-book #page-header .page-header-headings::before {
-  display: block !important;
+  content: none !important;
+  display: none !important;
   margin-bottom: .5rem;
   color: #3b4fc0;
   font-size: .75rem;
@@ -270,8 +271,6 @@ body.pagelayout-incourse.path-mod-book #page-header .page-header-headings::befor
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-body.pagelayout-incourse.path-mod-page #page-header .page-header-headings::before { content: "Lectura" !important; }
-body.pagelayout-incourse.path-mod-book #page-header .page-header-headings::before { content: "Libro" !important; }
 
 // Requisito de finalización: chip discreto arriba del contenido
 body.pagelayout-incourse .activity-header {

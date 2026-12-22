@@ -1,0 +1,439 @@
+// ============================================================
+// 30. LECTURA — sistema editorial para los libros del protocolo
+// Menos tarjetas, más lectura: columna cómoda, listas de definición,
+// líneas de tiempo, tablas limpias e interacción con <details>.
+// El JS de additionalhtmlfooter suma: aparición suave, barra de
+// lectura y contador del autoevaluador (todo opcional).
+// ============================================================
+
+.ajv-r {
+  --r-brand: #1e3096;
+  --r-brand-2: #3b4fc0;
+  --r-brand-soft: #f3f4fc;
+  --r-ink: #0f172a;
+  --r-text: #334155;
+  --r-muted: #64748b;
+  --r-line: #e6eaf1;
+  --r-ok: #0f766e;
+  --r-ok-bg: #e7f5f2;
+  --r-no: #b4391f;
+  --r-no-bg: #fcece7;
+  --r-warn: #9a5b13;
+  --r-warn-bg: #fbf3e6;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: .5rem 0 1rem;
+  color: var(--r-text);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  font-feature-settings: "cv11", "ss01";
+}
+.ajv-r > * + * { margin-top: 1.75rem; }
+.ajv-r > h3 + *, .ajv-r > h4 + * { margin-top: .75rem; }
+.ajv-r > * + h4 { margin-top: 2.75rem; }
+.ajv-r > * + h3 { margin-top: 3.5rem; }
+
+.ajv-r h2, .ajv-r h3, .ajv-r h4 {
+  color: var(--r-ink) !important;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif !important;
+  letter-spacing: -.025em !important;
+  text-wrap: balance;
+}
+.ajv-r h3 { margin: 0; font-size: clamp(1.6rem, 3vw, 2rem) !important; font-weight: 800 !important; line-height: 1.18 !important; }
+.ajv-r h4 { margin: 0; font-size: 1.2rem !important; font-weight: 750 !important; line-height: 1.3 !important; }
+.ajv-r p { margin: 0; }
+.ajv-r p + p { margin-top: .85rem; }
+.ajv-r strong { color: var(--r-ink); font-weight: 650; }
+.ajv-r a:not(.ajv-r-btn):not(.btn) { color: var(--r-brand-2); text-underline-offset: 3px; }
+
+// Bajada bajo el título
+.ajv-r .ajv-r-deck { color: var(--r-muted); font-size: 1.15rem; line-height: 1.6; max-width: 38rem; }
+
+// ---------- Apertura del libro ----------
+.ajv-r-open {
+  position: relative;
+  overflow: hidden;
+  padding: 2.75rem 2.5rem 2.5rem;
+  border-radius: 20px;
+  background:
+    radial-gradient(30rem 18rem at 105% -10%, rgba(59, 79, 192, .16), transparent 70%),
+    linear-gradient(180deg, #f5f6fd, #fbfbfe);
+  border: 1px solid #e8ebf8;
+}
+.ajv-r-open::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 4px;
+  margin-bottom: 1.4rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--r-brand), var(--r-brand-2));
+}
+.ajv-r-open::after {
+  content: "";
+  position: absolute;
+  right: -5rem;
+  top: -5rem;
+  width: 15rem;
+  height: 15rem;
+  border-radius: 50%;
+  border: 1px solid rgba(30, 48, 150, .10);
+  box-shadow: 0 0 0 2.25rem rgba(30, 48, 150, .035), 0 0 0 4.5rem rgba(30, 48, 150, .025);
+  pointer-events: none;
+}
+.ajv-r-open h2 { position: relative; margin: 0 0 .9rem; font-size: clamp(2rem, 4.2vw, 2.7rem) !important; font-weight: 800 !important; line-height: 1.08 !important; }
+.ajv-r-open p { position: relative; max-width: 34rem; color: var(--r-muted); font-size: 1.15rem; line-height: 1.6; }
+
+// ---------- Definiciones (en lugar de grillas de tarjetas) ----------
+.ajv-r-defs { margin: 0; padding: 0; border-top: 1px solid var(--r-line); }
+.ajv-r-defs > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 13rem) 1fr;
+  gap: .25rem 1.75rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--r-line);
+}
+.ajv-r-defs dt {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  color: var(--r-ink);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 750;
+  line-height: 1.45;
+}
+.ajv-r-defs dt::before {
+  content: "";
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--r-brand-2);
+  transform: translateY(-.1rem);
+}
+.ajv-r-defs dd { margin: 0; line-height: 1.6; }
+.ajv-r-defs dd em { display: block; margin-top: .3rem; color: var(--r-muted); font-size: .95rem; font-style: normal; }
+.ajv-r-defs--no dt::before { background: var(--r-no); }
+.ajv-r-defs--ok dt::before { background: var(--r-ok); }
+.ajv-r-defs--plain dt::before { display: none; }
+
+// ---------- Línea de tiempo / pasos ----------
+.ajv-r-steps { position: relative; margin: 0; padding: 0; list-style: none; counter-reset: rstep; }
+.ajv-r-steps > li {
+  position: relative;
+  padding: 0 0 1.6rem 3.4rem;
+  counter-increment: rstep;
+}
+.ajv-r-steps > li:last-child { padding-bottom: 0; }
+.ajv-r-steps > li::before {
+  content: counter(rstep);
+  position: absolute;
+  left: 0;
+  top: -.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--r-brand-2);
+  color: var(--r-brand);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: .95rem;
+  font-weight: 800;
+  z-index: 1;
+}
+.ajv-r-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 2.2rem;
+  bottom: .1rem;
+  width: 1.5px;
+  background: linear-gradient(var(--r-brand-2), rgba(59, 79, 192, .15));
+}
+.ajv-r-steps strong { display: block; margin-bottom: .15rem; color: var(--r-ink); font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-size: 1.08rem; font-weight: 750; }
+.ajv-r-steps span { display: block; line-height: 1.6; }
+
+// Variante en fila (etapas cortas)
+.ajv-r-steps--row { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 1rem; }
+.ajv-r-steps--row > li { padding: 3.1rem 0 0; }
+.ajv-r-steps--row > li::before { top: 0; }
+.ajv-r-steps--row > li:not(:last-child)::after {
+  left: 2.6rem;
+  right: -.6rem;
+  top: 1.1rem;
+  bottom: auto;
+  width: auto;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--r-brand-2), rgba(59, 79, 192, .2));
+}
+.ajv-r-steps--row span { font-size: .95rem; }
+@media (max-width: 640px) {
+  .ajv-r-steps--row { display: block; }
+  .ajv-r-steps--row > li { padding: 0 0 1.4rem 3.4rem; }
+  .ajv-r-steps--row > li:not(:last-child)::after { left: 1.1rem; right: auto; top: 2.2rem; bottom: .1rem; width: 1.5px; height: auto; background: linear-gradient(var(--r-brand-2), rgba(59, 79, 192, .15)); }
+}
+
+// ---------- Nota al margen ----------
+.ajv-r-note {
+  padding: 1.05rem 1.3rem;
+  border-left: 3px solid var(--r-brand-2);
+  border-radius: 0 12px 12px 0;
+  background: var(--r-brand-soft);
+  line-height: 1.6;
+}
+.ajv-r-note > strong:first-child { display: block; margin-bottom: .2rem; color: var(--r-brand); font-family: "Plus Jakarta Sans", "Inter", sans-serif; }
+.ajv-r-note--ok { border-left-color: var(--r-ok); background: var(--r-ok-bg); }
+.ajv-r-note--ok > strong:first-child { color: var(--r-ok); }
+.ajv-r-note--warn { border-left-color: #c9822d; background: var(--r-warn-bg); }
+.ajv-r-note--warn > strong:first-child { color: var(--r-warn); }
+
+// ---------- Frase central (reemplaza las bandas azules) ----------
+.ajv-r-pull {
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--r-line);
+  border-bottom: 1px solid var(--r-line);
+  color: var(--r-ink);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+.ajv-r-pull strong { color: var(--r-brand); font-weight: 800; }
+
+// ---------- Guion (lo que se dice en voz alta) ----------
+.ajv-r-say {
+  position: relative;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 1.4rem 1.5rem 1.3rem 3.6rem;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--r-line);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 28px -22px rgba(30, 48, 150, .35);
+}
+.ajv-r-say::before {
+  content: "\201C";
+  position: absolute;
+  left: 1.15rem;
+  top: .55rem;
+  color: var(--r-brand-2);
+  font-family: Georgia, serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  opacity: .55;
+}
+.ajv-r-say p { color: var(--r-ink); font-size: 1.1rem; line-height: 1.65; }
+.ajv-r-say cite { display: block; margin-top: .6rem; color: var(--r-muted); font-size: .875rem; font-style: normal; font-weight: 600; }
+.ajv-r-say--no { background: #fffaf8; border-color: #f3d6cd; }
+.ajv-r-say--no::before { color: var(--r-no); }
+.ajv-r-say--no p { color: #5b2417; text-decoration: line-through; text-decoration-color: rgba(180, 57, 31, .35); text-decoration-thickness: 1.5px; }
+.ajv-r-say--ok { background: #f8fdfc; border-color: #cbe9e3; }
+.ajv-r-say--ok::before { color: var(--r-ok); }
+
+// ---------- Dos columnas Sí / No ----------
+.ajv-r-two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem; }
+.ajv-r-two > div { padding-top: .9rem; border-top: 3px solid var(--r-ok); }
+.ajv-r-two > div + div { border-top-color: var(--r-no); }
+.ajv-r-two h4 { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem !important; font-size: 1.1rem !important; }
+.ajv-r-two > div:first-child h4 { color: var(--r-ok) !important; }
+.ajv-r-two > div + div h4 { color: var(--r-no) !important; }
+.ajv-r-two ul { margin: 0; padding: 0; list-style: none; }
+.ajv-r-two li { position: relative; padding: .45rem 0 .45rem 1.75rem; border-bottom: 1px dashed var(--r-line); line-height: 1.55; }
+.ajv-r-two li:last-child { border-bottom: 0; }
+.ajv-r-two li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .72rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  background: var(--r-ok);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ajv-r-two > div + div li::before {
+  background: var(--r-no);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+}
+.ajv-r-two li b { color: var(--r-ink); font-weight: 650; }
+@media (max-width: 720px) { .ajv-r-two { grid-template-columns: 1fr; gap: 1.75rem; } }
+
+// ---------- Lista simple con marcas ----------
+.ajv-r-list { margin: 0; padding: 0; list-style: none; }
+.ajv-r-list li { position: relative; padding: .4rem 0 .4rem 1.6rem; line-height: 1.6; }
+.ajv-r-list li::before { content: ""; position: absolute; left: .2rem; top: 1.05rem; width: .45rem; height: .45rem; border-radius: 2px; background: var(--r-brand-2); transform: rotate(45deg); }
+.ajv-r-list--no li::before { background: var(--r-no); }
+
+// ---------- Autoevaluación (details) ----------
+.ajv-r-check { border-top: 1px solid var(--r-line); }
+.ajv-r-check > details { border-bottom: 1px solid var(--r-line); }
+.ajv-r-check > details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem .25rem;
+  color: var(--r-ink);
+  font-weight: 600;
+  line-height: 1.45;
+  list-style: none;
+  cursor: pointer;
+  transition: color .15s;
+}
+.ajv-r-check > details > summary::-webkit-details-marker { display: none; }
+.ajv-r-check > details > summary::after {
+  content: "¿Sí o no?";
+  flex: none;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  border: 1px solid #d5dbf3;
+  color: var(--r-brand);
+  font-size: .8rem;
+  font-weight: 700;
+  transition: background .15s, color .15s;
+}
+.ajv-r-check > details > summary:hover::after { background: var(--r-brand); border-color: var(--r-brand); color: #fff; }
+.ajv-r-check > details[open] > summary::after { content: "Ocultar"; border-color: var(--r-line); color: var(--r-muted); background: transparent; }
+.ajv-r-check .ajv-r-ans {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 0 1rem;
+  padding: .7rem 1rem;
+  border-radius: 10px;
+  font-weight: 650;
+  animation: ajvRIn .28s ease both;
+}
+.ajv-r-check .ajv-r-ans::before {
+  content: "";
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ajv-r-ans--ok { background: var(--r-ok-bg); color: var(--r-ok); }
+.ajv-r-ans--no { background: var(--r-no-bg); color: var(--r-no); }
+.ajv-r-ans--no::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") !important;
+}
+.ajv-r-score { margin-top: .9rem !important; color: var(--r-muted); font-size: .9rem; text-align: right; }
+.ajv-r-score b { color: var(--r-brand); }
+
+// ---------- Acordeón (ejemplos, preguntas frecuentes) ----------
+.ajv-r-acc { border-top: 1px solid var(--r-line); }
+.ajv-r-acc > details { border-bottom: 1px solid var(--r-line); }
+.ajv-r-acc > details > summary {
+  position: relative;
+  display: block;
+  padding: 1.15rem 3rem 1.15rem 0;
+  color: var(--r-ink);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 750;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.ajv-r-acc > details > summary::-webkit-details-marker { display: none; }
+.ajv-r-acc > details > summary small { display: block; margin-top: .25rem; color: var(--r-muted); font-family: "Inter", sans-serif; font-size: .95rem; font-weight: 400; }
+.ajv-r-acc > details > summary::before,
+.ajv-r-acc > details > summary::after {
+  content: "";
+  position: absolute;
+  right: .6rem;
+  top: 1.6rem;
+  width: 1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--r-brand-2);
+  transition: transform .25s ease;
+}
+.ajv-r-acc > details > summary::after { transform: rotate(90deg); }
+.ajv-r-acc > details[open] > summary::after { transform: rotate(0); }
+.ajv-r-acc > details > summary:hover { color: var(--r-brand); }
+.ajv-r-acc .ajv-r-body { padding: 0 0 1.5rem; animation: ajvRIn .3s ease both; }
+.ajv-r-acc .ajv-r-body > * + * { margin-top: 1.1rem; }
+.ajv-r-acc .ajv-r-body h4 { font-size: 1rem !important; color: var(--r-muted) !important; font-family: "Inter", sans-serif !important; font-weight: 650 !important; letter-spacing: 0 !important; }
+
+// ---------- Tabla ----------
+.ajv-r-table { width: 100%; border-collapse: collapse; font-size: .975rem; line-height: 1.55; }
+.ajv-r-table th {
+  padding: .6rem .9rem .6rem 0;
+  border-bottom: 1.5px solid var(--r-ink);
+  color: var(--r-muted);
+  font-size: .85rem;
+  font-weight: 650;
+  text-align: left;
+  vertical-align: bottom;
+}
+.ajv-r-table td { padding: .95rem .9rem .95rem 0; border-bottom: 1px solid var(--r-line); vertical-align: top; }
+.ajv-r-table td:first-child { color: var(--r-ink); font-weight: 650; }
+.ajv-r-table td.ok { color: var(--r-ok); }
+.ajv-r-table td.no { color: var(--r-no); }
+.ajv-r-table td b { display: inline-block; padding: .1rem .55rem; border-radius: 6px; background: var(--r-brand-soft); color: var(--r-brand); font-weight: 700; white-space: nowrap; }
+.ajv-r-scroll { overflow-x: auto; }
+@media (max-width: 640px) { .ajv-r-table { font-size: .9rem; } }
+
+// ---------- Resultado (para escenarios con flecha) ----------
+.ajv-r-outcome { display: block; margin-top: .3rem; color: var(--r-brand); font-weight: 600; }
+.ajv-r-outcome::before { content: "→ "; }
+
+// ---------- Canal de denuncia y cierre ----------
+.ajv-r-channel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #101a5c, #1e3096 70%, #2a3fb3);
+  color: rgba(235, 239, 255, .9);
+}
+.ajv-r-channel img { width: 7.5rem; height: 7.5rem; border-radius: 10px; background: #fff; padding: .35rem; }
+.ajv-r-channel h4 { margin-bottom: .35rem !important; color: #fff !important; }
+.ajv-r-channel p { font-size: .975rem; line-height: 1.55; }
+.ajv-r-channel .ajv-r-btn { margin-top: .9rem; background: #fff; color: var(--r-brand) !important; }
+.ajv-r-channel .ajv-r-btn:hover { background: #e9ecfb; }
+@media (max-width: 560px) { .ajv-r-channel { grid-template-columns: 1fr; } }
+.ajv-r-btn,
+.ajv-r a.ajv-r-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .7rem 1.15rem;
+  border-radius: 10px;
+  background: var(--r-brand);
+  color: #fff !important;
+  font-size: .95rem;
+  font-weight: 650;
+  text-decoration: none !important;
+  transition: background .15s, transform .15s;
+}
+.ajv-r-btn:hover { background: #17257a; transform: translateY(-1px); }
+.ajv-r-end { display: flex; justify-content: flex-end; padding-top: 1.5rem; border-top: 1px solid var(--r-line); }
+.ajv-r-end .btn { padding: .7rem 1.4rem; border-radius: 10px; }
+
+// ---------- Movimiento ----------
+@keyframes ajvRIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.ajv-r.is-anim > * { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+.ajv-r.is-anim > .is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ajv-r.is-anim > * { opacity: 1; transform: none; transition: none; }
+  .ajv-r-check .ajv-r-ans, .ajv-r-acc .ajv-r-body { animation: none; }
+}
+
+// Barra de lectura del libro (la agrega el JS)
+#ajv-readbar { position: fixed; top: 0; left: 0; z-index: 1100; height: 3px; width: 0; background: linear-gradient(90deg, #1e3096, #4f6bed); transition: width .1s linear; pointer-events: none; }
+
+// En el libro: el contenedor blanco gana aire alrededor de la columna
+.path-mod-book .book_content .ajv-r { margin-top: .25rem; }
