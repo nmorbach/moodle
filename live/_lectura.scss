@@ -494,3 +494,39 @@
 .ajv-r-end { padding-top: 0 !important; border-top: 0 !important; }
 .ajv-r > .ajv-r-pull + .ajv-r-end { margin-top: 2rem; }
 .ajv-r-pull strong { color: inherit !important; font-weight: inherit !important; }
+
+// ============ Ritmo vertical definitivo (especificidad doble para que nada lo pise) ============
+.ajv-r.ajv-r > * { margin-bottom: 0; }
+.ajv-r.ajv-r > * + * { margin-top: 1.75rem; }
+.ajv-r.ajv-r > * + h4 { margin-top: 2.75rem; }
+.ajv-r.ajv-r > * + h3 { margin-top: 3.5rem; }
+.ajv-r.ajv-r > h3 + *, .ajv-r.ajv-r > h4 + * { margin-top: .8rem; }
+.ajv-r.ajv-r > h3 + .ajv-r-deck { margin-top: .5rem; }
+.ajv-r.ajv-r > .ajv-r-deck + * { margin-top: 1.75rem; }
+.ajv-r.ajv-r > h4 + p { margin-top: .4rem; }
+.ajv-r.ajv-r > p + p { margin-top: .85rem; }
+.ajv-r.ajv-r > .ajv-r-open + * { margin-top: 2.5rem; }
+.ajv-r.ajv-r > .ajv-r-pull, .ajv-r.ajv-r > .ajv-r-pull + * { margin-top: 2.25rem; }
+.ajv-r.ajv-r > * + .ajv-r-channel, .ajv-r.ajv-r > * + .ajv-r-end { margin-top: 2.5rem; }
+.ajv-r.ajv-r > p:has(+ .ajv-r-check) + .ajv-r-check, .ajv-r.ajv-r > p + .ajv-r-check { margin-top: 1rem; }
+.ajv-r .ajv-r-body > * { margin-bottom: 0; }
+.ajv-r .ajv-r-body > * + * { margin-top: 1rem; }
+.ajv-r .ajv-r-body > * + h4 { margin-top: 1.6rem !important; }
+.ajv-r .ajv-r-body > h4 + * { margin-top: .45rem !important; }
+
+// Marcas ✓ / ✕ de las dos columnas: tipográficas, nítidas a cualquier tamaño
+.ajv-r-two li::before {
+  content: "✓";
+  top: .45rem !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  color: var(--r-ok);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.ajv-r-two > div + div li::before { content: "✕"; color: var(--r-no); }
+.ajv-r-two li:first-child::before { top: 0 !important; }
