@@ -437,3 +437,15 @@
 
 // En el libro: el contenedor blanco gana aire alrededor de la columna
 .path-mod-book .book_content .ajv-r { margin-top: .25rem; }
+
+// Una sola hoja: sin la caja interna del libro ni el título duplicado de Moodle
+.path-mod-book #region-main .book_content:has(.ajv-r),
+#page-mod-page-view #region-main .generalbox:has(.ajv-r) {
+  padding: 0 0 1rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.path-mod-book .book_content > h3:has(+ .no-overflow .ajv-r) { display: none !important; }
+// El botón «Finalizar» propio reemplaza a la navegación de abajo solo en el último capítulo
+.path-mod-book .book_content:has(.ajv-r-end) + .tertiary-navigation { display: none !important; }
