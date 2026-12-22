@@ -516,7 +516,7 @@
 
 // Marcas ✓ / ✕ de las dos columnas: tipográficas, nítidas a cualquier tamaño
 .ajv-r-two li::before {
-  content: "✓";
+  content: "\2713" !important;
   top: .45rem !important;
   width: auto !important;
   height: auto !important;
@@ -528,5 +528,5 @@
   font-size: 1rem;
   line-height: 1.55;
 }
-.ajv-r-two > div + div li::before { content: "✕"; color: var(--r-no); }
+.ajv-r-two > div + div li::before { content: "\2715" !important; color: var(--r-no); }
 .ajv-r-two li:first-child::before { top: 0 !important; }
