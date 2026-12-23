@@ -463,3 +463,9 @@ body.path-course-view .course-content li.section .course-section-header .section
 body.path-course-view li.activity .activitytitle .media-body::after,
 .ajv-l .ajv-l-eyebrow,
 .ajv-hero__eyebrow { content: none !important; display: none !important; }
+
+// Sin avisos de restricción («No disponible hasta que…», grupos, etc.) para quien cursa.
+// En modo edición se siguen viendo para poder revisar las condiciones.
+body:not(.editing) .course-content .availabilityinfo,
+body:not(.editing) .course-content .section_availability,
+body:not(.editing) #region-main .activity-header .availabilityinfo { display: none !important; }
